@@ -1,3 +1,15 @@
+export type ExamType = 'jee-mains' | 'jee-advanced' | 'neet' | 'cuet' | 'sat' | 'cat' | 'gate' | 'upsc';
+
+export interface Exam {
+  id: ExamType;
+  name: string;
+  description: string;
+  duration: number; // in minutes
+  totalQuestions: number;
+  subjects: string[];
+  passingScore: number;
+}
+
 export interface Question {
   id: string;
   question: string;
@@ -5,6 +17,21 @@ export interface Question {
   correct: number;
   subject: string;
   difficulty: 'easy' | 'medium' | 'hard' | 'extreme';
+  explanation: string;
+  hint: string;
+  examType: ExamType;
+  chapter?: string;
+  marks: number;
+}
+
+export interface DoubtQuery {
+  id: string;
+  question: string;
+  subject: string;
+  timestamp: number;
+  response?: string;
+  status: 'pending' | 'answered';
+  examType: ExamType;
 }
 
 export interface PerformanceData {
@@ -15,6 +42,8 @@ export interface PerformanceData {
   timeUsed?: number;
   timestamp: number;
   subjectPerformance: Record<string, { correct: number; total: number }>;
+  examType: ExamType;
+  predictedScore?: number;
 }
 
 export interface UserStats {
@@ -22,8 +51,13 @@ export interface UserStats {
   weeklyQuizCount: number;
   dailyMockCount: number;
   weeklyMockCount: number;
+  dailyDoubtCount: number;
   currentPlan: 'free' | 'pro';
+  selectedExam: ExamType | null;
   performance: PerformanceData[];
+  doubts: DoubtQuery[];
+  lastQuestionRefresh: string;
+  lastMockRefresh: string;
 }
 
 export interface PlanLimits {
@@ -31,4 +65,5 @@ export interface PlanLimits {
   weeklyQuiz: number;
   dailyMock: number;
   weeklyMock: number;
+  dailyDoubts: number;
 }

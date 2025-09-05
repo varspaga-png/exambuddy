@@ -1,13 +1,18 @@
 import { useLocalStorage } from './useLocalStorage';
-import { UserStats, PerformanceData, PlanLimits } from '@/types';
+import { UserStats, PerformanceData, PlanLimits, ExamType, DoubtQuery } from '@/types';
 
 const initialStats: UserStats = {
   dailyQuizCount: 0,
   weeklyQuizCount: 0,
   dailyMockCount: 0,
   weeklyMockCount: 0,
+  dailyDoubtCount: 0,
   currentPlan: 'free',
-  performance: []
+  selectedExam: null,
+  performance: [],
+  doubts: [],
+  lastQuestionRefresh: '',
+  lastMockRefresh: ''
 };
 
 const planLimits: Record<'free' | 'pro', PlanLimits> = {
@@ -15,13 +20,15 @@ const planLimits: Record<'free' | 'pro', PlanLimits> = {
     dailyQuiz: 5,
     weeklyQuiz: 20,
     dailyMock: 1,
-    weeklyMock: 3
+    weeklyMock: 3,
+    dailyDoubts: 2
   },
   pro: {
     dailyQuiz: 999,
     weeklyQuiz: 999,
     dailyMock: 999,
-    weeklyMock: 999
+    weeklyMock: 999,
+    dailyDoubts: 999
   }
 };
 
@@ -39,7 +46,8 @@ export function useUserStats() {
       setStats(prev => ({
         ...prev,
         dailyQuizCount: 0,
-        dailyMockCount: 0
+        dailyMockCount: 0,
+        dailyDoubtCount: 0
       }));
       setLastDailyReset(today);
     }
@@ -104,6 +112,62 @@ export function useUserStats() {
     return stats.currentPlan === 'pro' || stats.dailyMockCount < limits.dailyMock;
   };
 
+  const canAskDoubt = (): boolean => {
+    const limits = getCurrentLimits();
+    return stats.currentPlan === 'pro' || stats.dailyDoubtCount < limits.dailyDoubts;
+  };
+
+  const selectExam = (examType: ExamType) => {
+    setStats(prev => ({
+      ...prev,
+      selectedExam: examType
+    }));
+  };
+
+  const addDoubt = (doubt: DoubtQuery) => {
+    setStats(prev => ({
+      ...prev,
+      doubts: [doubt, ...prev.doubts.slice(0, 49)], // Keep last 50 doubts
+      dailyDoubtCount: prev.dailyDoubtCount + 1
+    }));
+  };
+
+  const predictExamScore = (): number => {
+    if (stats.performance.length === 0) return 0;
+    
+    const recentPerformance = stats.performance.slice(-10);
+    const avgAccuracy = recentPerformance.reduce((sum, p) => sum + p.accuracy, 0) / recentPerformance.length;
+    
+    // Advanced prediction considering exam difficulty and user improvement
+    let predictedScore = avgAccuracy;
+    
+    // Factor in improvement trend
+    if (recentPerformance.length >= 3) {
+      const recent = recentPerformance.slice(-3).reduce((sum, p) => sum + p.accuracy, 0) / 3;
+      const older = recentPerformance.slice(0, 3).reduce((sum, p) => sum + p.accuracy, 0) / 3;
+      const improvement = recent - older;
+      predictedScore += improvement * 0.3;
+    }
+    
+    // Adjust for exam difficulty
+    const examAdjustments: Record<ExamType, number> = {
+      'jee-advanced': -5,
+      'neet': 0,
+      'jee-mains': 2,
+      'sat': 5,
+      'cuet': 3,
+      'cat': -3,
+      'gate': -2,
+      'upsc': -8
+    };
+    
+    if (stats.selectedExam) {
+      predictedScore += examAdjustments[stats.selectedExam] || 0;
+    }
+    
+    return Math.min(100, Math.max(0, Math.round(predictedScore)));
+  };
+
   return {
     stats,
     checkAndResetCounters,
@@ -113,6 +177,10 @@ export function useUserStats() {
     upgradeToPro,
     getCurrentLimits,
     canTakeQuiz,
-    canTakeMock
+    canTakeMock,
+    canAskDoubt,
+    selectExam,
+    addDoubt,
+    predictExamScore
   };
 }

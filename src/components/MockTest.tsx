@@ -104,7 +104,8 @@ export function MockTest() {
       accuracy,
       timeUsed,
       timestamp: Date.now(),
-      subjectPerformance
+      subjectPerformance,
+      examType: stats.selectedExam!
     };
 
     addPerformance(performanceData);

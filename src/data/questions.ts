@@ -12,7 +12,12 @@ export const quizQuestions: Question[] = [
     ],
     correct: 0,
     subject: "Physics",
-    difficulty: "extreme"
+    difficulty: "extreme",
+    explanation: "The transmission coefficient involves the exponential term exp(-2κa) where κ represents the decay constant in the classically forbidden region.",
+    hint: "Think about the wave function decay in the barrier region and the transmission coefficient.",
+    examType: "jee-advanced",
+    chapter: "Quantum Mechanics",
+    marks: 4
   },
   {
     id: 'q2',
@@ -25,7 +30,12 @@ export const quizQuestions: Question[] = [
     ],
     correct: 2,
     subject: "Computer Science",
-    difficulty: "extreme"
+    difficulty: "extreme",
+    explanation: "3-SAT is NP-complete, meaning no polynomial-time algorithm is currently known, and it's one of the classic problems used to prove NP-completeness.",
+    hint: "Consider the classification of this problem in computational complexity theory.",
+    examType: "gate",
+    chapter: "Computational Complexity",
+    marks: 2
   },
   {
     id: 'q3',
@@ -38,7 +48,12 @@ export const quizQuestions: Question[] = [
     ],
     correct: 0,
     subject: "Chemistry",
-    difficulty: "extreme"
+    difficulty: "extreme",
+    explanation: "For an isothermal process, ΔS = nR ln(V₂/V₁). Since n = 1 mole, ΔS = R ln(V₂/V₁).",
+    hint: "Use the formula for entropy change in isothermal expansion: ΔS = nR ln(Vf/Vi).",
+    examType: "jee-mains",
+    chapter: "Thermodynamics",
+    marks: 4
   },
   {
     id: 'q4',
@@ -51,7 +66,12 @@ export const quizQuestions: Question[] = [
     ],
     correct: 0,
     subject: "Mathematics",
-    difficulty: "extreme"
+    difficulty: "extreme",
+    explanation: "For a complete graph Kₙ, the chromatic polynomial is x(x-1)(x-2)...(x-n+1). For K₅, this gives x(x-1)(x-2)(x-3)(x-4).",
+    hint: "In a complete graph, each vertex must have a different color from all others.",
+    examType: "gate",
+    chapter: "Graph Theory",
+    marks: 2
   },
   {
     id: 'q5',
@@ -64,7 +84,12 @@ export const quizQuestions: Question[] = [
     ],
     correct: 0,
     subject: "Mathematics",
-    difficulty: "extreme"
+    difficulty: "extreme",
+    explanation: "Using the formula K = (zₓₓzᵧᵧ - z²ₓᵧ)/(1 + z²ₓ + z²ᵧ)², where zₓₓ = 2, zᵧᵧ = 2, zₓᵧ = 0, we get K = 4/(1+4x²+4y²)².",
+    hint: "Use the formula for Gaussian curvature: K = (fₓₓfᵧᵧ - f²ₓᵧ)/(1 + f²ₓ + f²ᵧ)².",
+    examType: "jee-advanced",
+    chapter: "Differential Geometry",
+    marks: 4
   },
   {
     id: 'q6',
@@ -77,7 +102,12 @@ export const quizQuestions: Question[] = [
     ],
     correct: 0,
     subject: "Mathematics",
-    difficulty: "extreme"
+    difficulty: "extreme",
+    explanation: "This is a first-order linear ODE. Using integrating factor e^x, the general solution is y = (x + C)e^x - e^(-x). With y(0) = 1, we get C = 2.",
+    hint: "Use the integrating factor method. The integrating factor is e^∫P(x)dx where P(x) = 1.",
+    examType: "jee-mains",
+    chapter: "Differential Equations",
+    marks: 4
   },
   {
     id: 'q7',
@@ -90,7 +120,12 @@ export const quizQuestions: Question[] = [
     ],
     correct: 0,
     subject: "Chemistry",
-    difficulty: "extreme"
+    difficulty: "extreme",
+    explanation: "Hydroboration-oxidation follows anti-Markovnikov addition. The boron adds to the less substituted carbon, leading to 2-methylpropan-1-ol as the major product.",
+    hint: "Remember that hydroboration-oxidation is anti-Markovnikov and syn addition.",
+    examType: "neet",
+    chapter: "Organic Chemistry",
+    marks: 4
   },
   {
     id: 'q8',
@@ -103,7 +138,12 @@ export const quizQuestions: Question[] = [
     ],
     correct: 1,
     subject: "Computer Science",
-    difficulty: "extreme"
+    difficulty: "extreme",
+    explanation: "With a binary heap, we have V extract-min operations (O(log V) each) and E decrease-key operations (O(log V) each), giving O((V + E) log V).",
+    hint: "Consider the operations on the binary heap: extract-min and decrease-key, and how many times each is performed.",
+    examType: "gate",
+    chapter: "Algorithms",
+    marks: 2
   }
 ];
 
@@ -125,7 +165,12 @@ export const generateMockQuestions = (): Question[] => {
       ],
       correct: Math.floor(Math.random() * 4),
       subject: randomSubject,
-      difficulty: "extreme"
+      difficulty: "extreme",
+      explanation: `This ${randomSubject.toLowerCase()} concept requires understanding of advanced principles and their applications in real-world scenarios.`,
+      hint: `Focus on the fundamental principles of ${randomSubject.toLowerCase()} and their interconnections.`,
+      examType: 'jee-mains',
+      chapter: `Advanced ${randomSubject}`,
+      marks: 4
     });
   }
   

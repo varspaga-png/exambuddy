@@ -77,7 +77,8 @@ export function Quiz() {
       total: quizQuestions.length,
       accuracy,
       timestamp: Date.now(),
-      subjectPerformance
+      subjectPerformance,
+      examType: stats.selectedExam!
     };
 
     addPerformance(performanceData);
