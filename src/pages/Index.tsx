@@ -1,12 +1,43 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import { useState, useEffect } from 'react';
+import { Navigation } from '@/components/Navigation';
+import { Dashboard } from '@/components/Dashboard';
+import { Quiz } from '@/components/Quiz';
+import { MockTest } from '@/components/MockTest';
+import { Payment } from '@/components/Payment';
+import { useUserStats } from '@/hooks/useUserStats';
 
 const Index = () => {
+  const [currentSection, setCurrentSection] = useState('dashboard');
+  const { checkAndResetCounters } = useUserStats();
+
+  useEffect(() => {
+    checkAndResetCounters();
+  }, [checkAndResetCounters]);
+
+  const renderCurrentSection = () => {
+    switch (currentSection) {
+      case 'dashboard':
+        return <Dashboard />;
+      case 'quiz':
+        return <Quiz />;
+      case 'mock':
+        return <MockTest />;
+      case 'payment':
+        return <Payment />;
+      default:
+        return <Dashboard />;
+    }
+  };
+
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold mb-4">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
-      </div>
+    <div className="min-h-screen bg-gradient-stats">
+      <Navigation 
+        currentSection={currentSection} 
+        onSectionChange={setCurrentSection} 
+      />
+      <main>
+        {renderCurrentSection()}
+      </main>
     </div>
   );
 };
