@@ -1,174 +1,132 @@
-import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { useUserStats } from '@/hooks/useUserStats';
-import { useToast } from '@/hooks/use-toast';
-import { Check, Crown, Star, Zap } from 'lucide-react';
+import { Check, Crown, Clock } from 'lucide-react';
 
 export function Payment() {
-  const { stats, upgradeToPro } = useUserStats();
-  const { toast } = useToast();
-  const [selectedPlan, setSelectedPlan] = useState<'monthly' | 'yearly'>('monthly');
-
-  const handleUpgrade = () => {
-    const confirmed = confirm('Upgrade to Pro Plan for unlimited access to all features?');
-    if (confirmed) {
-      upgradeToPro();
-      toast({
-        title: "🎉 Payment Successful!",
-        description: "Welcome to ExamBuddy Pro! You now have unlimited access to all features.",
-      });
-    }
-  };
-
-  const monthlyPrice = 499;
-  const yearlyPrice = 4999;
-  const currentPrice = selectedPlan === 'monthly' ? monthlyPrice : yearlyPrice;
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-8 animate-fade-in">
-      <h2 className="text-3xl font-bold text-center mb-8 bg-gradient-hero bg-clip-text text-transparent">
+    <div className="max-w-6xl mx-auto px-4 py-8 animate-fade-in">
+      <h2 className="text-3xl font-bold mb-8 text-center bg-gradient-hero bg-clip-text text-transparent">
         Choose Your Plan
       </h2>
-      
-      <div className="flex justify-center mb-8">
-        <div className="bg-muted p-1 rounded-lg">
-          <Button
-            variant={selectedPlan === 'monthly' ? 'default' : 'ghost'}
-            onClick={() => setSelectedPlan('monthly')}
-            className="px-6 py-2 rounded-md"
-          >
-            Monthly
-          </Button>
-          <Button
-            variant={selectedPlan === 'yearly' ? 'default' : 'ghost'}
-            onClick={() => setSelectedPlan('yearly')}
-            className="px-6 py-2 rounded-md"
-          >
-            Yearly
-            <Badge variant="secondary" className="ml-2 bg-gradient-secondary text-xs">
-              Save 20%
-            </Badge>
-          </Button>
-        </div>
-      </div>
-      
+
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         {/* Free Plan */}
-        <Card className="shadow-card hover:shadow-lg transition-all duration-300">
+        <Card className="shadow-card hover:shadow-lg transition-all duration-300 border-2">
           <CardHeader className="text-center">
-            <div className="flex justify-center mb-4">
-              <Star className="h-8 w-8 text-muted-foreground" />
-            </div>
             <CardTitle className="text-2xl font-bold">Free Plan</CardTitle>
-            <div className="text-4xl font-bold mt-4">
-              ₹0<span className="text-lg font-normal text-muted-foreground">/month</span>
-            </div>
+            <div className="text-3xl font-bold text-primary mt-2">₹0</div>
+            <p className="text-muted-foreground">Perfect for getting started</p>
           </CardHeader>
           <CardContent>
-            <ul className="space-y-3 mb-8">
+            <ul className="space-y-3 mb-6">
               <li className="flex items-center">
-                <Check className="h-4 w-4 text-secondary mr-2" />
-                <span>5 quiz questions/day</span>
+                <Check className="h-5 w-5 text-primary mr-3" />
+                <span>5 daily quiz questions</span>
               </li>
               <li className="flex items-center">
-                <Check className="h-4 w-4 text-secondary mr-2" />
-                <span>20 quiz questions/week</span>
+                <Check className="h-5 w-5 text-primary mr-3" />
+                <span>1 daily mock test</span>
               </li>
               <li className="flex items-center">
-                <Check className="h-4 w-4 text-secondary mr-2" />
-                <span>1 mock test/day</span>
+                <Check className="h-5 w-5 text-primary mr-3" />
+                <span>2 daily doubt clarifications</span>
               </li>
               <li className="flex items-center">
-                <Check className="h-4 w-4 text-secondary mr-2" />
-                <span>3 mock tests/week</span>
+                <Check className="h-5 w-5 text-primary mr-3" />
+                <span>Performance tracking</span>
               </li>
               <li className="flex items-center">
-                <Check className="h-4 w-4 text-secondary mr-2" />
-                <span>Basic performance tracking</span>
+                <Check className="h-5 w-5 text-primary mr-3" />
+                <span>Score prediction</span>
+              </li>
+              <li className="flex items-center">
+                <Check className="h-5 w-5 text-primary mr-3" />
+                <span>Extremely challenging questions</span>
               </li>
             </ul>
-            <Button 
-              className="w-full" 
-              variant="outline" 
-              disabled={stats.currentPlan === 'free'}
-            >
-              {stats.currentPlan === 'free' ? 'Current Plan' : 'Downgrade to Free'}
+            <Button variant="outline" className="w-full" disabled>
+              Current Plan
             </Button>
           </CardContent>
         </Card>
 
-        {/* Pro Plan */}
-        <Card className="shadow-accent border-2 border-accent/20 relative hover:shadow-xl transition-all duration-300">
+        {/* Pro Plan - Coming Soon */}
+        <Card className="shadow-card hover:shadow-lg transition-all duration-300 border-2 border-primary/20 relative">
           <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
-            <Badge className="bg-gradient-accent px-4 py-1 text-accent-foreground font-semibold">
-              RECOMMENDED
+            <Badge className="bg-gradient-primary text-primary-foreground px-4 py-1">
+              COMING SOON
             </Badge>
           </div>
           <CardHeader className="text-center">
-            <div className="flex justify-center mb-4">
-              <Crown className="h-8 w-8 text-warning" />
+            <div className="flex justify-center mb-2">
+              <Crown className="h-8 w-8 text-primary" />
             </div>
             <CardTitle className="text-2xl font-bold">Pro Plan</CardTitle>
-            <div className="text-4xl font-bold mt-4">
-              ₹{currentPrice.toLocaleString()}
-              <span className="text-lg font-normal text-muted-foreground">
-                /{selectedPlan}
-              </span>
-            </div>
-            {selectedPlan === 'yearly' && (
-              <div className="text-sm text-secondary font-medium">
-                Save ₹{(monthlyPrice * 12 - yearlyPrice).toLocaleString()} per year!
-              </div>
-            )}
+            <div className="text-3xl font-bold text-primary mt-2">₹999</div>
+            <p className="text-muted-foreground">For serious exam preparation</p>
           </CardHeader>
           <CardContent>
-            <ul className="space-y-3 mb-8">
+            <ul className="space-y-3 mb-6">
               <li className="flex items-center">
-                <Zap className="h-4 w-4 text-warning mr-2" />
+                <Check className="h-5 w-5 text-primary mr-3" />
                 <span className="font-medium">Unlimited quiz questions</span>
               </li>
               <li className="flex items-center">
-                <Zap className="h-4 w-4 text-warning mr-2" />
+                <Check className="h-5 w-5 text-primary mr-3" />
                 <span className="font-medium">Unlimited mock tests</span>
               </li>
               <li className="flex items-center">
-                <Check className="h-4 w-4 text-secondary mr-2" />
-                <span>Advanced performance prediction</span>
+                <Check className="h-5 w-5 text-primary mr-3" />
+                <span className="font-medium">Unlimited doubt clarifications</span>
               </li>
               <li className="flex items-center">
-                <Check className="h-4 w-4 text-secondary mr-2" />
-                <span>Detailed analytics & insights</span>
+                <Check className="h-5 w-5 text-primary mr-3" />
+                <span className="font-medium">Advanced performance analytics</span>
               </li>
               <li className="flex items-center">
-                <Check className="h-4 w-4 text-secondary mr-2" />
-                <span>Priority support</span>
+                <Check className="h-5 w-5 text-primary mr-3" />
+                <span className="font-medium">AI-powered study recommendations</span>
               </li>
               <li className="flex items-center">
-                <Check className="h-4 w-4 text-secondary mr-2" />
-                <span>Question refresh system</span>
+                <Check className="h-5 w-5 text-primary mr-3" />
+                <span className="font-medium">Priority support</span>
               </li>
             </ul>
-            
-            {stats.currentPlan === 'pro' ? (
-              <Button className="w-full" variant="secondary" disabled>
-                <Crown className="mr-2 h-4 w-4" />
-                Current Plan
-              </Button>
-            ) : (
-              <Button 
-                onClick={handleUpgrade} 
-                className="w-full" 
-                size="lg"
-                variant="premium"
-              >
-                <Crown className="mr-2 h-4 w-4" />
-                Upgrade Now
-              </Button>
-            )}
+            <Button className="w-full" disabled>
+              <Clock className="mr-2 h-4 w-4" />
+              Coming Soon
+            </Button>
+            <p className="text-xs text-muted-foreground text-center mt-2">
+              Pro features will be available soon. Stay tuned!
+            </p>
           </CardContent>
         </Card>
+      </div>
+
+      <div className="mt-12 text-center">
+        <h3 className="text-xl font-semibold mb-4">Why Choose ExamBuddy?</h3>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <Card className="p-6">
+            <h4 className="font-semibold mb-2">Extremely Challenging Questions</h4>
+            <p className="text-sm text-muted-foreground">
+              Questions designed to push your limits and prepare you for the toughest exam scenarios.
+            </p>
+          </Card>
+          <Card className="p-6">
+            <h4 className="font-semibold mb-2">Smart Performance Tracking</h4>
+            <p className="text-sm text-muted-foreground">
+              Advanced analytics to identify weak areas and track improvement trends.
+            </p>
+          </Card>
+          <Card className="p-6">
+            <h4 className="font-semibold mb-2">Exam-Specific Preparation</h4>
+            <p className="text-sm text-muted-foreground">
+              Tailored content for JEE, NEET, SAT, CUET, CAT, GATE, and UPSC exams.
+            </p>
+          </Card>
+        </div>
       </div>
     </div>
   );

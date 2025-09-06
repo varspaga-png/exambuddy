@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { QuestionCard } from './QuestionCard';
 import { useUserStats } from '@/hooks/useUserStats';
-import { generateMockQuestions } from '@/data/questions';
+import { generateWeeklyMockQuestions } from '@/data/examQuestions';
 import { PerformanceData } from '@/types';
 import { AlertTriangle, Clock, Play, Square } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
@@ -16,8 +16,11 @@ export function MockTest() {
   const [answers, setAnswers] = useState<number[]>([]);
   const [testStarted, setTestStarted] = useState(false);
   const [timeLeft, setTimeLeft] = useState(3600); // 60 minutes
-  const [mockQuestions] = useState(generateMockQuestions());
   const timerRef = useRef<NodeJS.Timeout>();
+  
+  // Get exam-specific mock questions for this week
+  const currentWeek = Math.ceil((Date.now() - new Date(new Date().getFullYear(), 0, 1).getTime()) / (7 * 24 * 60 * 60 * 1000));
+  const mockQuestions = stats.selectedExam ? generateWeeklyMockQuestions(stats.selectedExam, currentWeek) : [];
 
   useEffect(() => {
     if (testStarted && timeLeft > 0) {
@@ -156,7 +159,7 @@ export function MockTest() {
               <div className="text-2xl font-bold text-accent mb-2">20 Questions</div>
               <div className="text-lg text-muted-foreground mb-2">60 Minutes</div>
               <p className="text-sm text-muted-foreground">
-                Extremely challenging questions designed to simulate real exam conditions
+                Extremely challenging {stats.selectedExam?.toUpperCase()} questions designed to simulate real exam conditions
               </p>
             </div>
             <Button onClick={startTest} size="lg" variant="accent" className="min-w-[200px]">

@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { QuestionCard } from './QuestionCard';
 import { useUserStats } from '@/hooks/useUserStats';
-import { quizQuestions } from '@/data/questions';
+import { generateDailyQuestions } from '@/data/examQuestions';
 import { PerformanceData } from '@/types';
 import { AlertTriangle, Trophy, Target } from 'lucide-react';
 
@@ -14,6 +14,10 @@ export function Quiz() {
   const [answers, setAnswers] = useState<number[]>([]);
   const [showResults, setShowResults] = useState(false);
   const [quizStarted, setQuizStarted] = useState(false);
+  
+  // Get exam-specific questions for today
+  const today = new Date().toISOString().split('T')[0];
+  const quizQuestions = stats.selectedExam ? generateDailyQuestions(stats.selectedExam, today) : [];
 
   useEffect(() => {
     if (!canTakeQuiz()) {
@@ -176,8 +180,8 @@ export function Quiz() {
           </CardHeader>
           <CardContent className="text-center">
             <p className="text-muted-foreground mb-6">
-              Test yourself with 5 extremely difficult questions across multiple subjects.
-              These questions are designed to challenge even the most advanced students.
+              Test yourself with 5 extremely difficult {stats.selectedExam?.toUpperCase()} questions.
+              These questions are designed to challenge even the most advanced students preparing for {stats.selectedExam?.toUpperCase()}.
             </p>
             <Button onClick={startQuiz} size="lg" className="min-w-[200px]">
               <Target className="mr-2 h-4 w-4" />
