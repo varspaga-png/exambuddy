@@ -133,9 +133,10 @@ export function useUserStats() {
   };
 
   const predictExamScore = (): number => {
-    if (stats.performance.length === 0) return 0;
+    const performance = stats.performance || [];
+    if (performance.length === 0) return 0;
     
-    const recentPerformance = stats.performance.slice(-10);
+    const recentPerformance = performance.slice(-10);
     const avgAccuracy = recentPerformance.reduce((sum, p) => sum + p.accuracy, 0) / recentPerformance.length;
     
     // Advanced prediction considering exam difficulty and user improvement

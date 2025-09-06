@@ -13,7 +13,9 @@ export function Dashboard() {
   const selectedExam = stats.selectedExam ? getExamById(stats.selectedExam) : null;
 
   const calculatePerformanceMetrics = () => {
-    if (stats.performance.length === 0) {
+    const performance = stats.performance || [];
+    
+    if (performance.length === 0) {
       return {
         predictedScore: '--',
         overallAccuracy: '--',
@@ -29,7 +31,7 @@ export function Dashboard() {
     let recentPerformance: number[] = [];
     let subjectAccuracy: Record<string, { correct: number; total: number }> = {};
 
-    stats.performance.forEach((performance: PerformanceData) => {
+    stats.performance?.forEach((performance: PerformanceData) => {
       totalCorrect += performance.score;
       totalQuestions += performance.total;
       recentPerformance.push(performance.accuracy);
@@ -174,7 +176,7 @@ export function Dashboard() {
                   {stats.currentPlan === 'pro' ? 'Unlimited' : 'Free Plan'}
                 </Badge>
                 <p className="text-xs text-muted-foreground mt-1">
-                  {stats.doubts.length} total doubts asked
+                  {stats.doubts?.length || 0} total doubts asked
                 </p>
               </div>
             </div>
