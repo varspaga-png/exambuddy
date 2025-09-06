@@ -4,17 +4,24 @@ import { Dashboard } from '@/components/Dashboard';
 import { Quiz } from '@/components/Quiz';
 import { MockTest } from '@/components/MockTest';
 import { Payment } from '@/components/Payment';
+import { ExamSelection } from '@/components/ExamSelection';
+import { DoubtClarification } from '@/components/DoubtClarification';
 import { useUserStats } from '@/hooks/useUserStats';
 
 const Index = () => {
   const [currentSection, setCurrentSection] = useState('dashboard');
-  const { checkAndResetCounters } = useUserStats();
+  const { stats, checkAndResetCounters } = useUserStats();
 
   useEffect(() => {
     checkAndResetCounters();
   }, [checkAndResetCounters]);
 
   const renderCurrentSection = () => {
+    // Show exam selection if no exam is selected
+    if (!stats.selectedExam) {
+      return <ExamSelection />;
+    }
+
     switch (currentSection) {
       case 'dashboard':
         return <Dashboard />;
@@ -22,6 +29,8 @@ const Index = () => {
         return <Quiz />;
       case 'mock':
         return <MockTest />;
+      case 'doubts':
+        return <DoubtClarification />;
       case 'payment':
         return <Payment />;
       default:
@@ -31,10 +40,12 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-gradient-stats">
-      <Navigation 
-        currentSection={currentSection} 
-        onSectionChange={setCurrentSection} 
-      />
+      {stats.selectedExam && (
+        <Navigation 
+          currentSection={currentSection} 
+          onSectionChange={setCurrentSection} 
+        />
+      )}
       <main>
         {renderCurrentSection()}
       </main>

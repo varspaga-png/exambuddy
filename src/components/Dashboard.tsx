@@ -1,12 +1,16 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
+import { Badge } from '@/components/ui/badge';
 import { ProgressCard } from './ProgressCard';
 import { useUserStats } from '@/hooks/useUserStats';
+import { getExamById } from '@/data/exams';
 import { PerformanceData } from '@/types';
+import { Target, Clock, FileText } from 'lucide-react';
 
 export function Dashboard() {
-  const { stats, getCurrentLimits } = useUserStats();
+  const { stats, getCurrentLimits, predictExamScore } = useUserStats();
   const limits = getCurrentLimits();
+  const selectedExam = stats.selectedExam ? getExamById(stats.selectedExam) : null;
 
   const calculatePerformanceMetrics = () => {
     if (stats.performance.length === 0) {
@@ -98,9 +102,30 @@ export function Dashboard() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-8 animate-fade-in">
-      <h2 className="text-3xl font-bold mb-8 bg-gradient-hero bg-clip-text text-transparent">
-        Dashboard
-      </h2>
+      <div className="flex justify-between items-center mb-8">
+        <h2 className="text-3xl font-bold bg-gradient-hero bg-clip-text text-transparent">
+          Dashboard
+        </h2>
+        {selectedExam && (
+          <div className="text-right">
+            <h3 className="text-xl font-semibold text-primary">{selectedExam.name}</h3>
+            <div className="flex items-center gap-4 text-sm text-muted-foreground mt-1">
+              <div className="flex items-center">
+                <Clock className="h-4 w-4 mr-1" />
+                {selectedExam.duration} min
+              </div>
+              <div className="flex items-center">
+                <FileText className="h-4 w-4 mr-1" />
+                {selectedExam.totalQuestions} questions
+              </div>
+              <div className="flex items-center">
+                <Target className="h-4 w-4 mr-1" />
+                {selectedExam.passingScore}% passing
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
       
       {/* Usage Statistics */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
@@ -130,6 +155,33 @@ export function Dashboard() {
         />
       </div>
 
+      {/* Doubt Clarification Card */}
+      <div className="mb-8">
+        <Card className="shadow-card hover:shadow-lg transition-all duration-300">
+          <CardHeader>
+            <CardTitle className="text-xl font-semibold">Doubt Clarification</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="flex justify-between items-center">
+              <div>
+                <div className="text-2xl font-bold text-accent mb-1">
+                  {stats.dailyDoubtCount}/{stats.currentPlan === 'pro' ? '∞' : limits.dailyDoubts}
+                </div>
+                <p className="text-sm text-muted-foreground">Today's doubts used</p>
+              </div>
+              <div className="text-right">
+                <Badge variant={stats.currentPlan === 'pro' ? 'default' : 'secondary'}>
+                  {stats.currentPlan === 'pro' ? 'Unlimited' : 'Free Plan'}
+                </Badge>
+                <p className="text-xs text-muted-foreground mt-1">
+                  {stats.doubts.length} total doubts asked
+                </p>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+
       {/* Performance Analytics */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <Card className="shadow-card hover:shadow-lg transition-all duration-300">
@@ -139,9 +191,11 @@ export function Dashboard() {
           <CardContent>
             <div className="text-center">
               <div className="text-4xl font-bold text-primary mb-2">
-                {metrics.predictedScore}%
+                {predictExamScore()}%
               </div>
-              <p className="text-muted-foreground mb-4">Predicted Exam Score</p>
+              <p className="text-muted-foreground mb-4">
+                Predicted {selectedExam?.name || 'Exam'} Score
+              </p>
               <div className="mt-4">
                 <div className="text-sm text-muted-foreground mb-1">Confidence Level</div>
                 <Progress value={metrics.confidenceLevel} className="h-2" />

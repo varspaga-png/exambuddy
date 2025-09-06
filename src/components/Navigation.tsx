@@ -43,6 +43,13 @@ export function Navigation({ currentSection, onSectionChange }: NavigationProps)
             </Button>
             <Button
               variant="nav"
+              onClick={() => onSectionChange('doubts')}
+              className={currentSection === 'doubts' ? 'text-primary' : ''}
+            >
+              Doubts
+            </Button>
+            <Button
+              variant="nav"
               onClick={() => onSectionChange('payment')}
               className={currentSection === 'payment' ? 'text-primary' : ''}
             >
