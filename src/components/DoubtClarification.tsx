@@ -205,7 +205,7 @@ export function DoubtClarification() {
           </CardHeader>
           <CardContent>
             <div className="space-y-4 max-h-96 overflow-y-auto">
-              {stats.doubts.length === 0 ? (
+              {!stats.doubts || stats.doubts.length === 0 ? (
                 <p className="text-muted-foreground text-center py-8">
                   No doubts yet. Ask your first question!
                 </p>
