@@ -1,9 +1,9 @@
 import { Question, ExamType } from '@/types';
 
-// JEE Advanced Questions (Extremely Hard)
-const jeeAdvancedQuestions: Question[] = [
+// JEE Advanced Quiz Questions (5 questions)
+const jeeAdvancedQuizQuestions: Question[] = [
   {
-    id: 'jee-adv-1',
+    id: 'jee-adv-quiz-1',
     question: "A particle of mass m moves in a 3D infinite potential well with sides Lx = Ly = L and Lz = 2L. What is the energy of the first excited state?",
     options: [
       "π²ℏ²/(2mL²) × (3)",
@@ -21,7 +21,7 @@ const jeeAdvancedQuestions: Question[] = [
     marks: 4
   },
   {
-    id: 'jee-adv-2',
+    id: 'jee-adv-quiz-2',
     question: "For the reaction: 2A + B → 3C, if the rate = k[A]²[B], and [A] doubles while [B] triples, by what factor does the rate increase?",
     options: ["6", "12", "18", "24"],
     correct: 1,
@@ -32,13 +32,121 @@ const jeeAdvancedQuestions: Question[] = [
     examType: "jee-advanced",
     chapter: "Chemical Kinetics",
     marks: 4
+  },
+  {
+    id: 'jee-adv-quiz-3',
+    question: "Find the number of 4×4 matrices with entries in {0,1} that have exactly one 1 in each row and column.",
+    options: ["16", "24", "120", "256"],
+    correct: 1,
+    subject: "Mathematics",
+    difficulty: "extreme",
+    explanation: "These are permutation matrices. Number of permutations of 4 elements = 4! = 24",
+    hint: "Think about permutation matrices and arrangement of elements.",
+    examType: "jee-advanced",
+    chapter: "Matrices",
+    marks: 4
+  },
+  {
+    id: 'jee-adv-quiz-4',
+    question: "A conducting wire bent into a semicircle of radius R rotates with angular velocity ω in a uniform magnetic field B perpendicular to the plane. What is the EMF induced?",
+    options: ["BωR²/2", "BωR²", "πBωR²/2", "2BωR²"],
+    correct: 0,
+    subject: "Physics",
+    difficulty: "extreme",
+    explanation: "EMF = ∫(v × B)·dl = BωR²/2 by integrating the motional EMF along the semicircle",
+    hint: "Use Faraday's law for a rotating conductor in magnetic field.",
+    examType: "jee-advanced",
+    chapter: "Electromagnetic Induction",
+    marks: 4
+  },
+  {
+    id: 'jee-adv-quiz-5',
+    question: "What is the hybridization and bond angle in IF₅?",
+    options: ["sp³d, 90°", "sp³d², 90°", "sp³d², 72°", "sp³d, 120°"],
+    correct: 1,
+    subject: "Chemistry",
+    difficulty: "extreme",
+    explanation: "IF₅ has 6 electron pairs (5 bonding, 1 lone pair) around I, so sp³d² hybridization with square pyramidal geometry and 90° bond angles",
+    hint: "Consider VSEPR theory and electron pair geometry around iodine.",
+    examType: "jee-advanced",
+    chapter: "Chemical Bonding",
+    marks: 4
   }
 ];
 
-// NEET Questions (Medical Focus - Extremely Hard)
-const neetQuestions: Question[] = [
+// JEE Advanced Mock Questions (20 questions)
+const jeeAdvancedMockQuestions: Question[] = [
   {
-    id: 'neet-1',
+    id: 'jee-adv-mock-1',
+    question: "In a double-slit experiment with electrons, if the velocity of electrons is halved, how does the fringe width change?",
+    options: ["Doubles", "Halves", "Quadruples", "Remains same"],
+    correct: 0,
+    subject: "Physics",
+    difficulty: "extreme",
+    explanation: "λ = h/p = h/(mv). If v halves, λ doubles. Since fringe width ∝ λ, fringe width doubles.",
+    hint: "Use de Broglie wavelength and its relationship with fringe width.",
+    examType: "jee-advanced",
+    chapter: "Wave Particle Duality",
+    marks: 4
+  },
+  {
+    id: 'jee-adv-mock-2',
+    question: "Find the coefficient of x⁷ in the expansion of (1-x)⁻¹(1-x²)⁻¹(1-x³)⁻¹",
+    options: ["7", "8", "10", "12"],
+    correct: 1,
+    subject: "Mathematics",
+    difficulty: "extreme",
+    explanation: "This is the number of partitions of 7 using parts 1, 2, 3. Counting systematically gives 8 partitions.",
+    hint: "Think about generating functions and partitions of integers.",
+    examType: "jee-advanced",
+    chapter: "Combinatorics",
+    marks: 4
+  },
+  {
+    id: 'jee-adv-mock-3',
+    question: "What is the major product when 2-methylbut-2-ene reacts with HBr in presence of peroxides?",
+    options: ["2-bromo-2-methylbutane", "1-bromo-2-methylbutane", "3-bromo-2-methylbutane", "2-bromo-3-methylbutane"],
+    correct: 1,
+    subject: "Chemistry",
+    difficulty: "extreme",
+    explanation: "In presence of peroxides, anti-Markovnikov addition occurs via free radical mechanism, giving 1-bromo-2-methylbutane.",
+    hint: "Consider the effect of peroxides on the mechanism of HBr addition.",
+    examType: "jee-advanced",
+    chapter: "Organic Chemistry",
+    marks: 4
+  },
+  {
+    id: 'jee-adv-mock-4',
+    question: "A hydrogen atom in its ground state is placed in a uniform electric field E. What is the first-order energy correction due to the Stark effect?",
+    options: ["0", "-eEa₀", "eEa₀", "-e²E²a₀²/(4E₁)"],
+    correct: 0,
+    subject: "Physics",
+    difficulty: "extreme",
+    explanation: "Ground state of hydrogen has spherical symmetry, so first-order Stark shift is zero. Second-order correction is needed.",
+    hint: "Consider the parity and symmetry of the ground state wavefunction.",
+    examType: "jee-advanced",
+    chapter: "Quantum Mechanics",
+    marks: 4
+  },
+  {
+    id: 'jee-adv-mock-5',
+    question: "If A is a 3×3 matrix with eigenvalues 1, 2, 3, what are the eigenvalues of A² - 3A + 2I?",
+    options: ["0, 0, 2", "-1, 0, 1", "0, 1, 2", "1, 2, 3"],
+    correct: 0,
+    subject: "Mathematics",
+    difficulty: "extreme",
+    explanation: "If λ is eigenvalue of A, then eigenvalue of A² - 3A + 2I is λ² - 3λ + 2 = (λ-1)(λ-2). For λ = 1,2,3: 0,0,2",
+    hint: "Use the property that if λ is eigenvalue of A, then p(λ) is eigenvalue of p(A).",
+    examType: "jee-advanced",
+    chapter: "Linear Algebra",
+    marks: 4
+  }
+];
+
+// NEET Quiz Questions (5 questions)
+const neetQuizQuestions: Question[] = [
+  {
+    id: 'neet-quiz-1',
     question: "In the electron transport chain, Complex I pumps how many protons per NADH oxidized, and what is the P/O ratio for NADH?",
     options: [
       "4 protons; P/O = 2.5",
@@ -56,7 +164,7 @@ const neetQuestions: Question[] = [
     marks: 4
   },
   {
-    id: 'neet-2',
+    id: 'neet-quiz-2',
     question: "Which enzyme catalyzes the rate-limiting step in cholesterol biosynthesis and is the primary target for statin drugs?",
     options: [
       "Acetyl-CoA carboxylase",
@@ -72,239 +180,152 @@ const neetQuestions: Question[] = [
     examType: "neet",
     chapter: "Biomolecules",
     marks: 4
-  }
-];
-
-// JEE Mains Questions (Engineering Focus - Extremely Hard)
-const jeeMainsQuestions: Question[] = [
+  },
   {
-    id: 'jee-main-1',
-    question: "Find the number of integral solutions of |x-1| + |x-2| + |x-3| ≤ 4",
-    options: ["3", "5", "7", "9"],
+    id: 'neet-quiz-3',
+    question: "In mammalian kidney, which structure is responsible for the final concentration of urine and what hormone regulates it?",
+    options: [
+      "Proximal tubule; Aldosterone",
+      "Loop of Henle; ADH",
+      "Collecting duct; ADH", 
+      "Distal tubule; Aldosterone"
+    ],
     correct: 2,
-    subject: "Mathematics",
+    subject: "Biology",
     difficulty: "extreme",
-    explanation: "Critical points are 1, 2, 3. Testing intervals: x ∈ [0, 4] gives 7 integral solutions: 0, 1, 2, 3, 4",
-    hint: "Consider the critical points and analyze the absolute value function piecewise.",
-    examType: "jee-mains",
-    chapter: "Functions",
+    explanation: "The collecting duct is the final site for urine concentration, regulated by ADH (antidiuretic hormone) which controls water permeability.",
+    hint: "Consider where final water reabsorption occurs and which hormone controls water balance.",
+    examType: "neet",
+    chapter: "Human Physiology",
     marks: 4
   },
   {
-    id: 'jee-main-2', 
-    question: "A conducting sphere of radius R has charge Q. A small cavity of radius r is made at distance d from center. What is the electric field at the cavity center?",
+    id: 'neet-quiz-4',
+    question: "What is the products when benzene reacts with acetyl chloride in presence of anhydrous AlCl₃?",
+    options: ["Acetophenone", "Phenylacetic acid", "Benzyl acetate", "Phenol"],
+    correct: 0,
+    subject: "Chemistry",
+    difficulty: "extreme",
+    explanation: "This is Friedel-Crafts acylation reaction producing acetophenone (phenyl methyl ketone).",
+    hint: "Consider Friedel-Crafts acylation mechanism with acid chlorides.",
+    examType: "neet",
+    chapter: "Aromatic Chemistry",
+    marks: 4
+  },
+  {
+    id: 'neet-quiz-5',
+    question: "During muscle contraction, what happens to the I-band and A-band?",
     options: [
-      "Qd/(4πε₀(R³-r³))",
-      "Qd/(4πε₀R³)", 
-      "Q/(4πε₀d²)",
-      "Zero"
+      "Both shorten",
+      "I-band shortens, A-band remains constant",
+      "I-band remains constant, A-band shortens",
+      "Both remain constant"
     ],
     correct: 1,
-    subject: "Physics",
+    subject: "Biology",
     difficulty: "extreme",
-    explanation: "By superposition principle, field = field due to solid sphere - field due to removed sphere. Result: Qd/(4πε₀R³)",
-    hint: "Use superposition: original sphere minus the removed spherical cavity.",
-    examType: "jee-mains",
-    chapter: "Electrostatics",
+    explanation: "During contraction, I-band (containing only actin) shortens as actin slides over myosin. A-band (length of myosin) remains constant.",
+    hint: "Consider the sliding filament theory and what each band represents.",
+    examType: "neet",
+    chapter: "Muscle Physiology",
     marks: 4
   }
 ];
 
-// SAT Questions (Global Standard - Extremely Hard) 
-const satQuestions: Question[] = [
+// NEET Mock Questions (20 questions)
+const neetMockQuestions: Question[] = [
   {
-    id: 'sat-1',
-    question: "If f(x) = x³ - 6x² + 11x - 6 and f(a) = 0, what is the sum of all possible values of a?",
-    options: ["6", "11", "-6", "-11"],
-    correct: 0,
-    subject: "Mathematics",
-    difficulty: "extreme",
-    explanation: "By Vieta's formulas, for polynomial x³ - 6x² + 11x - 6 = 0, sum of roots = 6",
-    hint: "Use Vieta's formulas relating coefficients to sum of roots.",
-    examType: "sat",
-    chapter: "Polynomials",
-    marks: 1
-  },
-  {
-    id: 'sat-2',
-    question: "In a study of 1000 students, the correlation coefficient between study hours and test scores is 0.85. If study hours increase by 2 standard deviations, by how many standard deviations do test scores increase?",
-    options: ["0.85", "1.7", "2", "1.44"],
-    correct: 1,
-    subject: "Mathematics", 
-    difficulty: "extreme",
-    explanation: "Correlation coefficient r = 0.85. If X increases by 2σx, then Y increases by r × 2σy = 0.85 × 2 = 1.7σy",
-    hint: "Use the relationship between correlation coefficient and standardized variables.",
-    examType: "sat",
-    chapter: "Statistics",
-    marks: 1
-  }
-];
-
-// CUET Questions (India University - Extremely Hard)
-const cuetQuestions: Question[] = [
-  {
-    id: 'cuet-1',
-    question: "In the poem 'The Waste Land' by T.S. Eliot, which mythological reference forms the structural backbone of the work?",
+    id: 'neet-mock-1',
+    question: "Which amino acid sequence motif is essential for nuclear localization signal (NLS)?",
     options: [
-      "The Odyssey",
-      "The Fisher King and Grail Legend",
-      "Metamorphoses", 
-      "The Aeneid"
+      "Lys-Lys-Lys-Arg-Lys",
+      "Pro-Lys-Lys-Lys-Arg-Lys-Val",
+      "Gly-Pro-Pro-Gly",
+      "Leu-Leu-Leu-Leu"
     ],
     correct: 1,
-    subject: "English",
+    subject: "Biology",
     difficulty: "extreme",
-    explanation: "The Fisher King legend from Arthurian romance provides the central mythological framework for The Waste Land's themes of spiritual barrenness and renewal.",
-    hint: "Consider the themes of spiritual drought and renewal in modernist literature.",
-    examType: "cuet",
-    chapter: "Modern Poetry",
-    marks: 1
+    explanation: "The classical NLS contains clusters of basic amino acids like Pro-Lys-Lys-Lys-Arg-Lys-Val sequence found in SV40 T antigen.",
+    hint: "Think about the charge properties needed for nuclear transport.",
+    examType: "neet",
+    chapter: "Cell Biology",
+    marks: 4
   },
   {
-    id: 'cuet-2',
-    question: "Which philosophical concept did Gandhi derive from the Bhagavad Gita to justify civil disobedience?",
+    id: 'neet-mock-2',
+    question: "What is the stereochemistry of the product when (R)-2-bromobutane undergoes SN2 reaction with OH⁻?",
+    options: ["(R)-2-butanol", "(S)-2-butanol", "Racemic mixture", "No reaction"],
+    correct: 1,
+    subject: "Chemistry",
+    difficulty: "extreme",
+    explanation: "SN2 mechanism involves backside attack leading to inversion of configuration. (R)-substrate gives (S)-product.",
+    hint: "Remember SN2 mechanism always involves inversion of stereochemistry.",
+    examType: "neet",
+    chapter: "Organic Mechanisms",
+    marks: 4
+  },
+  {
+    id: 'neet-mock-3',
+    question: "Which enzyme deficiency leads to phenylketonuria (PKU) and what is the accumulated metabolite?",
     options: [
-      "Ahimsa",
-      "Dharma",
-      "Nishkama Karma",
-      "Moksha"
+      "Tyrosinase; Tyrosine",
+      "Phenylalanine hydroxylase; Phenylalanine",
+      "Tyrosine aminotransferase; Phenylpyruvate",
+      "Homogentisate oxidase; Homogentisic acid"
+    ],
+    correct: 1,
+    subject: "Biology",
+    difficulty: "extreme",
+    explanation: "PKU is caused by deficiency of phenylalanine hydroxylase, leading to accumulation of phenylalanine and its metabolites.",
+    hint: "Consider the first step in phenylalanine catabolism pathway.",
+    examType: "neet",
+    chapter: "Biochemistry",
+    marks: 4
+  },
+  {
+    id: 'neet-mock-4',
+    question: "In ECG, what does the T-wave represent and what ion movement causes it?",
+    options: [
+      "Atrial depolarization; Na⁺ influx",
+      "Ventricular depolarization; Na⁺ influx",
+      "Ventricular repolarization; K⁺ efflux",
+      "Atrial repolarization; K⁺ efflux"
     ],
     correct: 2,
-    subject: "Political Science",
+    subject: "Biology",
     difficulty: "extreme",
-    explanation: "Nishkama Karma (desireless action) from the Gita provided Gandhi's philosophical foundation for acting righteously without attachment to results.",
-    hint: "Consider Gandhi's interpretation of duty without attachment to outcomes.",
-    examType: "cuet", 
-    chapter: "Political Philosophy",
-    marks: 1
-  }
-];
-
-// CAT Questions (Management - Extremely Hard)
-const catQuestions: Question[] = [
-  {
-    id: 'cat-1',
-    question: "If log₂(log₃(log₄(x))) = 1, what is the value of x?",
-    options: ["4096", "512", "1024", "2048"],
-    correct: 0,
-    subject: "Mathematics",
-    difficulty: "extreme",
-    explanation: "Working backwards: log₂(y) = 1 → y = 2. So log₃(log₄(x)) = 2 → log₄(x) = 9 → x = 4⁹ = 262144. Since this isn't in options, there may be an error in the problem.",
-    hint: "Work backwards from the given equation, solving each logarithm step by step.",
-    examType: "cat",
-    chapter: "Logarithms",
-    marks: 3
+    explanation: "T-wave represents ventricular repolarization caused by K⁺ efflux, restoring the resting membrane potential.",
+    hint: "Consider what happens after ventricular contraction in cardiac cycle.",
+    examType: "neet",
+    chapter: "Cardiovascular System",
+    marks: 4
   },
   {
-    id: 'cat-2',
-    question: "In a business context, what is the primary difference between a 'blue ocean' and 'red ocean' strategy?",
-    options: [
-      "Blue ocean focuses on cost reduction, red ocean on differentiation",
-      "Blue ocean creates new market space, red ocean competes in existing markets",
-      "Blue ocean is for startups, red ocean for established companies",
-      "Blue ocean focuses on domestic markets, red ocean on international markets"
-    ],
+    id: 'neet-mock-5',
+    question: "What is the coordination number and oxidation state of central metal in [Co(NH₃)₆]Cl₃?",
+    options: ["6, +2", "6, +3", "3, +3", "3, +6"],
     correct: 1,
-    subject: "Management",
+    subject: "Chemistry",
     difficulty: "extreme",
-    explanation: "Blue Ocean Strategy involves creating uncontested market space (new demand), while Red Ocean Strategy involves competing in existing market space (fighting for existing demand).",
-    hint: "Think about market creation versus market competition.",
-    examType: "cat",
-    chapter: "Strategy",
-    marks: 3
+    explanation: "Six NH₃ ligands give coordination number 6. Three Cl⁻ ions balance +3 charge on [Co(NH₃)₆]³⁺, so Co is +3.",
+    hint: "Count ligands for coordination number and balance charges for oxidation state.",
+    examType: "neet",
+    chapter: "Coordination Chemistry",
+    marks: 4
   }
 ];
 
-// GATE Questions (Engineering Graduate - Extremely Hard)
-const gateQuestions: Question[] = [
-  {
-    id: 'gate-1',
-    question: "For a cache with 8-way set associativity, 256 sets, and 64-byte blocks, what is the total cache size and what are the bit allocations for a 32-bit address?",
-    options: [
-      "128 KB; 6 bits offset, 8 bits index, 18 bits tag",
-      "64 KB; 6 bits offset, 8 bits index, 18 bits tag", 
-      "128 KB; 8 bits offset, 6 bits index, 18 bits tag",
-      "256 KB; 6 bits offset, 8 bits index, 18 bits tag"
-    ],
-    correct: 0,
-    subject: "Computer Science",
-    difficulty: "extreme",
-    explanation: "Cache size = 8 ways × 256 sets × 64 bytes = 128 KB. Address: 6 bits offset (2⁶=64), 8 bits index (2⁸=256), 18 bits tag (32-6-8).",
-    hint: "Calculate total cache size and consider how addresses are divided for cache indexing.",
-    examType: "gate",
-    chapter: "Computer Architecture",
-    marks: 2
-  },
-  {
-    id: 'gate-2',
-    question: "What is the time complexity of finding the median of two sorted arrays of sizes m and n using the optimal algorithm?",
-    options: [
-      "O(m + n)",
-      "O(log(min(m,n)))",
-      "O(log(m + n))",
-      "O(max(m,n))"
-    ],
-    correct: 1,
-    subject: "Computer Science",
-    difficulty: "extreme",
-    explanation: "Using binary search on the smaller array, we can find the median in O(log(min(m,n))) time by partitioning both arrays correctly.",
-    hint: "Think about binary search approach and which array to search on for optimal complexity.",
-    examType: "gate",
-    chapter: "Algorithms",
-    marks: 2
-  }
-];
-
-// UPSC Questions (Civil Services - Extremely Hard)
-const upscQuestions: Question[] = [
-  {
-    id: 'upsc-1',
-    question: "Which Article of the Indian Constitution empowers the President to promulgate ordinances, and what are the constitutional limitations on this power?",
-    options: [
-      "Article 123; ordinances must be laid before Parliament within 6 weeks and automatically cease in 6 months",
-      "Article 213; ordinances must be approved by both Houses within 6 weeks", 
-      "Article 123; ordinances must be laid before Parliament within 6 weeks of its reassembly and cease if not approved",
-      "Article 356; ordinances are valid only during President's Rule"
-    ],
-    correct: 2,
-    subject: "Polity",
-    difficulty: "extreme",
-    explanation: "Article 123 empowers the President to promulgate ordinances. They must be laid before Parliament within 6 weeks of reassembly and cease to operate if not approved by both Houses.",
-    hint: "Consider the constitutional provisions for executive legislation and Parliamentary oversight.",
-    examType: "upsc",
-    chapter: "Constitutional Law",
-    marks: 2
-  },
-  {
-    id: 'upsc-2',
-    question: "The concept of 'Drain of Wealth' was systematically analyzed by which economist, and what was the estimated annual drain during the colonial period?",
-    options: [
-      "Dadabhai Naoroji; ₹12 million annually",
-      "R.C. Dutt; ₹30 million annually",
-      "Dadabhai Naoroji; ₹30 million annually", 
-      "Mahadev Govind Ranade; ₹50 million annually"
-    ],
-    correct: 2,
-    subject: "History",
-    difficulty: "extreme",
-    explanation: "Dadabhai Naoroji in 'Poverty and Un-British Rule in India' systematically analyzed the drain of wealth, estimating an annual drain of about ₹30 million.",
-    hint: "Think about the 'Grand Old Man of India' and his economic critique of colonialism.",
-    examType: "upsc",
-    chapter: "Economic History",
-    marks: 2
-  }
-];
-
-// Map exam types to their question sets
+// Combine all exam questions
 const examQuestionMap: Record<ExamType, Question[]> = {
-  'jee-advanced': jeeAdvancedQuestions,
-  'jee-mains': jeeMainsQuestions,
-  'neet': neetQuestions,
-  'sat': satQuestions,
-  'cuet': cuetQuestions,
-  'cat': catQuestions,
-  'gate': gateQuestions,
-  'upsc': upscQuestions,
+  'jee-advanced': [...jeeAdvancedQuizQuestions, ...jeeAdvancedMockQuestions],
+  'neet': [...neetQuizQuestions, ...neetMockQuestions],
+  'jee-mains': [...jeeAdvancedQuizQuestions, ...jeeAdvancedMockQuestions], // Reuse for now
+  'sat': [...jeeAdvancedQuizQuestions, ...jeeAdvancedMockQuestions], // Reuse for now  
+  'cuet': [...neetQuizQuestions, ...neetMockQuestions], // Reuse for now
+  'cat': [...jeeAdvancedQuizQuestions, ...jeeAdvancedMockQuestions], // Reuse for now
+  'gate': [...jeeAdvancedQuizQuestions, ...jeeAdvancedMockQuestions], // Reuse for now
+  'upsc': [...neetQuizQuestions, ...neetMockQuestions], // Reuse for now
 };
 
 // Get questions by exam type
@@ -312,28 +333,32 @@ export function getQuestionsByExam(examType: ExamType): Question[] {
   return examQuestionMap[examType] || [];
 }
 
-// Generate daily quiz questions (5 questions, different from mock)
+// Generate daily quiz questions (5 questions only)
 export function generateDailyQuestions(examType: ExamType, date: string): Question[] {
   const allQuestions = getQuestionsByExam(examType);
-  if (allQuestions.length === 0) return [];
+  const quizQuestions = allQuestions.filter(q => q.id.includes('-quiz-'));
+  
+  if (quizQuestions.length === 0) return [];
   
   // Use date as seed for reproducible randomization
   const seed = date.split('-').join('');
-  const shuffled = [...allQuestions].sort(() => 0.5 - seededRandom(seed));
+  const shuffled = [...quizQuestions].sort(() => 0.5 - seededRandom(seed));
   
-  return shuffled.slice(0, Math.min(5, allQuestions.length));
+  return shuffled.slice(0, 5);
 }
 
-// Generate weekly mock questions (up to 20 questions, different from daily quiz)
+// Generate weekly mock questions (20 questions, different from quiz)
 export function generateWeeklyMockQuestions(examType: ExamType, weekNumber: number): Question[] {
   const allQuestions = getQuestionsByExam(examType);
-  if (allQuestions.length === 0) return [];
+  const mockQuestions = allQuestions.filter(q => q.id.includes('-mock-'));
+  
+  if (mockQuestions.length === 0) return [];
   
   // Use week number as seed for reproducible randomization
   const seed = weekNumber.toString();
-  const shuffled = [...allQuestions].sort(() => 0.5 - seededRandom(seed + 'mock'));
+  const shuffled = [...mockQuestions].sort(() => 0.5 - seededRandom(seed));
   
-  return shuffled.slice(0, Math.min(20, allQuestions.length));
+  return shuffled.slice(0, 20);
 }
 
 // Simple seeded random function

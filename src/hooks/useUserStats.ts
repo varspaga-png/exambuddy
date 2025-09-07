@@ -21,7 +21,7 @@ const planLimits: Record<'free' | 'pro', PlanLimits> = {
     weeklyQuiz: 20,
     dailyMock: 1,
     weeklyMock: 3,
-    dailyDoubts: 2
+    dailyDoubts: 3
   },
   pro: {
     dailyQuiz: 999,
