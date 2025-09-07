@@ -2,6 +2,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { Badge } from '@/components/ui/badge';
 import { ProgressCard } from './ProgressCard';
+import { ExamSelector } from './ExamSelector';
 import { useUserStats } from '@/hooks/useUserStats';
 import { getExamById } from '@/data/exams';
 import { PerformanceData } from '@/types';
@@ -155,6 +156,11 @@ export function Dashboard() {
           limit={stats.currentPlan === 'pro' ? '∞' : limits.weeklyMock}
           color="warning"
         />
+      </div>
+
+      {/* Exam Selector */}
+      <div className="mb-8">
+        <ExamSelector />
       </div>
 
       {/* Doubt Clarification Card */}
