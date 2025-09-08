@@ -37,7 +37,7 @@ export function useUserStats() {
   const [lastDailyReset, setLastDailyReset] = useLocalStorage('lastDailyReset', '');
   const [lastWeeklyReset, setLastWeeklyReset] = useLocalStorage('lastWeeklyReset', '');
 
-  // Check and reset counters
+  // Check and reset counters with daily question refresh
   const checkAndResetCounters = () => {
     const today = new Date().toDateString();
     const currentWeek = getWeekNumber(new Date());
@@ -47,7 +47,8 @@ export function useUserStats() {
         ...prev,
         dailyQuizCount: 0,
         dailyMockCount: 0,
-        dailyDoubtCount: 0
+        dailyDoubtCount: 0,
+        lastQuestionRefresh: today // Update question refresh date
       }));
       setLastDailyReset(today);
     }
@@ -56,7 +57,8 @@ export function useUserStats() {
       setStats(prev => ({
         ...prev,
         weeklyQuizCount: 0,
-        weeklyMockCount: 0
+        weeklyMockCount: 0,
+        lastMockRefresh: currentWeek.toString() // Update mock refresh date
       }));
       setLastWeeklyReset(currentWeek.toString());
     }
@@ -169,6 +171,22 @@ export function useUserStats() {
     return Math.min(100, Math.max(0, Math.round(predictedScore)));
   };
 
+  const refreshQuestions = () => {
+    const today = new Date().toDateString();
+    setStats(prev => ({
+      ...prev,
+      lastQuestionRefresh: today
+    }));
+  };
+
+  const refreshMockQuestions = () => {
+    const currentWeek = getWeekNumber(new Date());
+    setStats(prev => ({
+      ...prev,
+      lastMockRefresh: currentWeek.toString()
+    }));
+  };
+
   return {
     stats,
     checkAndResetCounters,
@@ -182,6 +200,8 @@ export function useUserStats() {
     canAskDoubt,
     selectExam,
     addDoubt,
-    predictExamScore
+    predictExamScore,
+    refreshQuestions,
+    refreshMockQuestions
   };
 }

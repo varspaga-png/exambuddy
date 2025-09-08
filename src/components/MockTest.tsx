@@ -18,9 +18,9 @@ export function MockTest() {
   const [timeLeft, setTimeLeft] = useState(3600); // 60 minutes
   const timerRef = useRef<NodeJS.Timeout>();
   
-  // Get exam-specific mock questions for this week
+  // Get exam-specific mock questions for this week (ensure 20 questions)
   const currentWeek = Math.ceil((Date.now() - new Date(new Date().getFullYear(), 0, 1).getTime()) / (7 * 24 * 60 * 60 * 1000));
-  const mockQuestions = stats.selectedExam ? generateWeeklyMockQuestions(stats.selectedExam, currentWeek) : [];
+  const mockQuestions = stats.selectedExam ? generateWeeklyMockQuestions(stats.selectedExam, currentWeek).slice(0, 20) : [];
 
   useEffect(() => {
     if (testStarted && timeLeft > 0) {
