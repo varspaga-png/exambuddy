@@ -238,6 +238,11 @@ export function Dashboard() {
           </CardContent>
         </Card>
       </div>
+      
+      {/* By Varshith Footer */}
+      <div className="text-center mt-8 pt-4 border-t border-border">
+        <p className="text-sm text-muted-foreground">By Varshith</p>
+      </div>
     </div>
   );
 }
