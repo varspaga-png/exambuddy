@@ -15,9 +15,9 @@ export function Quiz() {
   const [showResults, setShowResults] = useState(false);
   const [quizStarted, setQuizStarted] = useState(false);
   
-  // Get exam-specific questions for today
-  const today = new Date().toISOString().split('T')[0];
-  const quizQuestions = stats.selectedExam ? generateDailyQuestions(stats.selectedExam, today) : [];
+  // Get exam-specific questions for today (updates when lastQuestionRefresh changes)
+  const today = new Date().toDateString();
+  const quizQuestions = stats.selectedExam ? generateDailyQuestions(stats.selectedExam, stats.lastQuestionRefresh || today) : [];
 
   useEffect(() => {
     if (!canTakeQuiz()) {

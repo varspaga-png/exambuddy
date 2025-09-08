@@ -135,25 +135,25 @@ export function Dashboard() {
         <ProgressCard
           title="Daily Quiz"
           count={stats.dailyQuizCount}
-          limit={stats.currentPlan === 'pro' ? '∞' : limits.dailyQuiz}
+          limit={limits.dailyQuiz}
           color="primary"
         />
         <ProgressCard
           title="Weekly Quiz"
           count={stats.weeklyQuizCount}
-          limit={stats.currentPlan === 'pro' ? '∞' : limits.weeklyQuiz}
+          limit={limits.weeklyQuiz}
           color="secondary"
         />
         <ProgressCard
           title="Daily Mock"
           count={stats.dailyMockCount}
-          limit={stats.currentPlan === 'pro' ? '∞' : limits.dailyMock}
+          limit={limits.dailyMock}
           color="accent"
         />
         <ProgressCard
           title="Weekly Mock"
           count={stats.weeklyMockCount}
-          limit={stats.currentPlan === 'pro' ? '∞' : limits.weeklyMock}
+          limit={limits.weeklyMock}
           color="warning"
         />
       </div>
@@ -173,13 +173,13 @@ export function Dashboard() {
             <div className="flex justify-between items-center">
               <div>
                 <div className="text-2xl font-bold text-accent mb-1">
-                  {stats.dailyDoubtCount}/{stats.currentPlan === 'pro' ? '∞' : limits.dailyDoubts}
+                  {stats.dailyDoubtCount}/{limits.dailyDoubts}
                 </div>
                 <p className="text-sm text-muted-foreground">Today's doubts used</p>
               </div>
               <div className="text-right">
-                <Badge variant={stats.currentPlan === 'pro' ? 'default' : 'secondary'}>
-                  {stats.currentPlan === 'pro' ? 'Unlimited' : 'Free Plan'}
+                <Badge variant="secondary">
+                  Free Plan
                 </Badge>
                 <p className="text-xs text-muted-foreground mt-1">
                   {stats.doubts?.length || 0} total doubts asked
