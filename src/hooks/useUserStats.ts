@@ -17,11 +17,11 @@ const initialStats: UserStats = {
 
 const planLimits: Record<'free' | 'pro', PlanLimits> = {
   free: {
-    dailyQuiz: 5,
-    weeklyQuiz: 20,
+    dailyQuiz: 1,
+    weeklyQuiz: 7,
     dailyMock: 1,
-    weeklyMock: 3,
-    dailyDoubts: 3
+    weeklyMock: 7,
+    dailyDoubts: 2
   },
   pro: {
     dailyQuiz: 999,
