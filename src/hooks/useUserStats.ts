@@ -24,11 +24,11 @@ const planLimits: Record<'free' | 'pro', PlanLimits> = {
     dailyDoubts: 2
   },
   pro: {
-    dailyQuiz: 999,
-    weeklyQuiz: 999,
-    dailyMock: 999,
-    weeklyMock: 999,
-    dailyDoubts: 999
+    dailyQuiz: 10,
+    weeklyQuiz: 50,
+    dailyMock: 5,
+    weeklyMock: 20,
+    dailyDoubts: 20
   }
 };
 
