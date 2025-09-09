@@ -15,20 +15,13 @@ const initialStats: UserStats = {
   lastMockRefresh: ''
 };
 
-const planLimits: Record<'free' | 'pro', PlanLimits> = {
+const planLimits: Record<'free', PlanLimits> = {
   free: {
     dailyQuiz: 1,
     weeklyQuiz: 7,
     dailyMock: 1,
     weeklyMock: 7,
     dailyDoubts: 2
-  },
-  pro: {
-    dailyQuiz: 10,
-    weeklyQuiz: 50,
-    dailyMock: 5,
-    weeklyMock: 20,
-    dailyDoubts: 20
   }
 };
 
@@ -94,10 +87,8 @@ export function useUserStats() {
   };
 
   const upgradeToPro = () => {
-    setStats(prev => ({
-      ...prev,
-      currentPlan: 'pro'
-    }));
+    // Pro plan disabled for now - keeping users on free plan
+    console.log('Pro plan upgrade disabled');
   };
 
   const getCurrentLimits = (): PlanLimits => {
@@ -106,17 +97,17 @@ export function useUserStats() {
 
   const canTakeQuiz = (): boolean => {
     const limits = getCurrentLimits();
-    return stats.currentPlan === 'pro' || stats.dailyQuizCount < limits.dailyQuiz;
+    return stats.dailyQuizCount < limits.dailyQuiz;
   };
 
   const canTakeMock = (): boolean => {
     const limits = getCurrentLimits();
-    return stats.currentPlan === 'pro' || stats.dailyMockCount < limits.dailyMock;
+    return stats.dailyMockCount < limits.dailyMock;
   };
 
   const canAskDoubt = (): boolean => {
     const limits = getCurrentLimits();
-    return stats.currentPlan === 'pro' || stats.dailyDoubtCount < limits.dailyDoubts;
+    return stats.dailyDoubtCount < limits.dailyDoubts;
   };
 
   const selectExam = (examType: ExamType) => {
