@@ -1,12 +1,16 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useUserStats } from '@/hooks/useUserStats';
 
 export function PerformanceTracker() {
   const { stats, checkAndResetCounters, refreshQuestions, refreshMockQuestions } = useUserStats();
+  const isInitializedRef = useRef(false);
 
   useEffect(() => {
-    // Check and reset counters on component mount and periodically
-    checkAndResetCounters();
+    if (!isInitializedRef.current) {
+      // Initial check and reset
+      checkAndResetCounters();
+      isInitializedRef.current = true;
+    }
     
     // Set up interval to check for daily/weekly resets every minute
     const interval = setInterval(() => {
@@ -14,7 +18,7 @@ export function PerformanceTracker() {
     }, 60000); // Check every minute
 
     return () => clearInterval(interval);
-  }, [checkAndResetCounters]);
+  }, []); // Empty dependency array to prevent infinite loops
 
   useEffect(() => {
     // Check if questions need to be refreshed daily
@@ -22,7 +26,7 @@ export function PerformanceTracker() {
     if (stats.lastQuestionRefresh !== today) {
       refreshQuestions();
     }
-  }, [stats.lastQuestionRefresh, refreshQuestions]);
+  }, [stats.lastQuestionRefresh]); // Only depend on the actual value
 
   useEffect(() => {
     // Check if mock questions need to be refreshed weekly
@@ -30,7 +34,7 @@ export function PerformanceTracker() {
     if (stats.lastMockRefresh !== currentWeek.toString()) {
       refreshMockQuestions();
     }
-  }, [stats.lastMockRefresh, refreshMockQuestions]);
+  }, [stats.lastMockRefresh]); // Only depend on the actual value
 
   // This component doesn't render anything visible
   return null;

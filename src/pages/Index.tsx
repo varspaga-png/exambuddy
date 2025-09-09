@@ -14,7 +14,7 @@ const Index = () => {
 
   useEffect(() => {
     checkAndResetCounters();
-  }, [checkAndResetCounters]);
+  }, []); // Empty dependency to prevent infinite loops
 
   const renderCurrentSection = () => {
     // Show exam selection if no exam is selected
