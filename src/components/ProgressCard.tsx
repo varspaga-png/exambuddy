@@ -18,8 +18,8 @@ const colorClasses = {
 
 export function ProgressCard({ title, count, limit, color, className }: ProgressCardProps) {
   const numericLimit = typeof limit === 'number' ? limit : 999;
-  const progress = Math.min((count / numericLimit) * 100, 100);
-  const displayLimit = typeof limit === 'number' ? limit : '∞';
+  const progress = numericLimit === 999 ? 0 : Math.min((count / numericLimit) * 100, 100);
+  const displayLimit = numericLimit === 999 ? '∞' : limit;
 
   return (
     <Card className={`shadow-card hover:shadow-lg transition-all duration-300 ${className}`}>

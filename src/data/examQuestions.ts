@@ -730,8 +730,8 @@ export function generateDailyQuestions(examType: ExamType, date: string): Questi
   
   if (quizQuestions.length === 0) return [];
   
-  // Use date as seed for reproducible randomization
-  const seed = date.split('-').join('');
+  // Use exam type + date as seed for reproducible but exam-specific randomization
+  const seed = examType + date.split('-').join('');
   const shuffled = [...quizQuestions].sort(() => 0.5 - seededRandom(seed));
   
   return shuffled.slice(0, 5);
@@ -744,14 +744,14 @@ export function generateWeeklyMockQuestions(examType: ExamType, weekNumber: numb
   
   if (mockQuestions.length === 0) return [];
   
-  // Use week number as seed for reproducible randomization
-  const seed = weekNumber.toString();
+  // Use exam type + week number as seed for reproducible but exam-specific randomization
+  const seed = examType + weekNumber.toString();
   const shuffled = [...mockQuestions].sort(() => 0.5 - seededRandom(seed));
   
   return shuffled.slice(0, 20);
 }
 
-// Simple seeded random function
+// Enhanced seeded random function for better distribution
 function seededRandom(seed: string): number {
   let hash = 0;
   for (let i = 0; i < seed.length; i++) {
@@ -759,5 +759,6 @@ function seededRandom(seed: string): number {
     hash = ((hash << 5) - hash) + char;
     hash = hash & hash; // Convert to 32bit integer
   }
-  return Math.abs(hash) / 2147483647;
+  // Use a multiplier and modulo for better distribution
+  return Math.abs(hash * 9301 + 49297) % 233280 / 233280;
 }
