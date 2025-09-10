@@ -77,55 +77,236 @@ export function DoubtClarification() {
   };
 
   const generateAIResponse = (question: string, subject: string): string => {
-    // Generate contextual AI response based on the actual question and subject
+    // Generate accurate, to-the-point responses based on the specific question asked
     const questionLower = question.toLowerCase();
     
-    // Physics responses
+    // For Physics questions
     if (subject === 'Physics') {
-      if (questionLower.includes('motion') || questionLower.includes('velocity') || questionLower.includes('acceleration')) {
-        return `Great physics question about motion! Here's a detailed explanation:\n\n**Key Concepts:**\n• Kinematics equations relate displacement, velocity, acceleration, and time\n• v = u + at (velocity-time relation)\n• s = ut + ½at² (displacement-time relation)\n• v² = u² + 2as (velocity-displacement relation)\n\n**Solution Approach:**\n1. Identify given values (initial velocity, acceleration, time)\n2. Determine what needs to be found\n3. Choose the appropriate kinematic equation\n4. Substitute values and solve\n\n**Pro Tip:** Always draw a diagram and establish a coordinate system. Pay attention to the direction of motion and acceleration.`;
-      } else if (questionLower.includes('force') || questionLower.includes('newton')) {
-        return `Excellent question about forces! Let me explain:\n\n**Newton's Laws:**\n• First Law: Object at rest stays at rest, object in motion stays in motion (unless acted upon by force)\n• Second Law: F = ma (Force equals mass times acceleration)\n• Third Law: For every action, there's an equal and opposite reaction\n\n**Problem-Solving Steps:**\n1. Draw a free body diagram\n2. Identify all forces acting on the object\n3. Apply Newton's second law in component form\n4. Solve the resulting equations\n\n**Remember:** Always consider the direction of forces and use appropriate sign conventions.`;
+      if (questionLower.includes('newton') && questionLower.includes('law')) {
+        return `**Newton's Laws of Motion:**
+
+**First Law (Law of Inertia):** An object at rest stays at rest, and an object in motion stays in motion at constant velocity, unless acted upon by an unbalanced force.
+
+**Second Law:** F = ma. The acceleration of an object is directly proportional to the net force and inversely proportional to its mass.
+
+**Third Law:** For every action, there is an equal and opposite reaction.
+
+**Application:** Draw free body diagrams, identify all forces, apply ΣF = ma in component form, and solve systematically.`;
+      } else if (questionLower.includes('kinematic') || questionLower.includes('motion')) {
+        return `**Kinematic Equations for Constant Acceleration:**
+
+• v = u + at
+• s = ut + ½at²
+• v² = u² + 2as
+• s = (u + v)t/2
+
+**Where:** u = initial velocity, v = final velocity, a = acceleration, t = time, s = displacement
+
+**Problem-solving steps:**
+1. List given values
+2. Identify what to find
+3. Choose appropriate equation
+4. Substitute and solve
+5. Check units and direction`;
+      } else if (questionLower.includes('electric') || questionLower.includes('current')) {
+        return `**Electrical Concepts:**
+
+**Ohm's Law:** V = IR (Voltage = Current × Resistance)
+**Power:** P = VI = I²R = V²/R
+
+**Circuit Analysis:**
+• Series: Same current, voltages add
+• Parallel: Same voltage, currents add
+• Total resistance: Series (R_total = R₁ + R₂), Parallel (1/R_total = 1/R₁ + 1/R₂)
+
+**Key principle:** Apply Kirchhoff's laws for complex circuits.`;
       } else {
-        return `Great physics question! Here's my analysis:\n\n**Understanding the Problem:**\n• Break down the given information\n• Identify the physical principles involved\n• Determine what you need to find\n\n**Solution Strategy:**\n1. Apply relevant physics laws and formulas\n2. Set up equations systematically\n3. Solve step by step\n4. Check units and reasonableness of answer\n\n**Key Insight:** Physics problems often involve multiple concepts working together. Focus on understanding the underlying principles rather than just memorizing formulas.`;
+        return `**Physics Problem Approach:**
+
+1. **Identify:** What physics principles apply?
+2. **Analyze:** Draw diagrams, list knowns/unknowns
+3. **Apply:** Use relevant formulas and laws
+4. **Solve:** Work step-by-step with proper units
+5. **Check:** Does the answer make physical sense?
+
+**Remember:** Physics is about understanding cause and effect relationships in the natural world.`;
       }
     }
     
-    // Chemistry responses
-    if (subject === 'Chemistry') {
-      if (questionLower.includes('reaction') || questionLower.includes('equation')) {
-        return `Excellent chemistry question about reactions! Here's the approach:\n\n**Balancing Chemical Equations:**\n1. Count atoms of each element on both sides\n2. Start with the most complex molecule\n3. Balance one element at a time\n4. Check that all elements are balanced\n\n**Reaction Types:**\n• Synthesis: A + B → AB\n• Decomposition: AB → A + B\n• Single displacement: A + BC → AC + B\n• Double displacement: AB + CD → AD + CB\n\n**Remember:** Mass is conserved in chemical reactions - atoms are rearranged, not created or destroyed.`;
-      } else if (questionLower.includes('mole') || questionLower.includes('stoichiometry')) {
-        return `Great stoichiometry question! Let me guide you:\n\n**Mole Concept:**\n• 1 mole = 6.022 × 10²³ particles\n• Molar mass = mass of 1 mole of substance\n• n = m/M (moles = mass/molar mass)\n\n**Stoichiometric Calculations:**\n1. Write balanced chemical equation\n2. Convert given quantities to moles\n3. Use mole ratios from balanced equation\n4. Convert back to desired units\n\n**Pro Tip:** Always start with a balanced equation and use dimensional analysis to track your units.`;
+    // For Chemistry questions
+    else if (subject === 'Chemistry') {
+      if (questionLower.includes('mole') || questionLower.includes('stoichiometry')) {
+        return `**Mole Calculations:**
+
+**Key Formulas:**
+• n = m/M (moles = mass/molar mass)
+• n = PV/RT (ideal gas law)
+• Molarity = moles/volume(L)
+
+**Stoichiometry Steps:**
+1. Write balanced equation
+2. Convert given to moles
+3. Use mole ratios from equation
+4. Convert to desired units
+
+**Avogadro's Number:** 6.022 × 10²³ particles/mol`;
+      } else if (questionLower.includes('pH') || questionLower.includes('acid')) {
+        return `**Acid-Base Chemistry:**
+
+**pH Scale:** pH = -log[H⁺]
+• pH < 7: Acidic
+• pH = 7: Neutral  
+• pH > 7: Basic
+
+**Key Relationships:**
+• pH + pOH = 14
+• Kw = [H⁺][OH⁻] = 1.0 × 10⁻¹⁴
+
+**Buffer Systems:** Resist pH changes using weak acid/conjugate base pairs.`;
+      } else if (questionLower.includes('equilibrium') || questionLower.includes('reaction rate')) {
+        return `**Chemical Equilibrium:**
+
+**Le Chatelier's Principle:** System shifts to counteract stress
+• ↑ Concentration of reactant → shifts right
+• ↑ Temperature (endothermic) → shifts right
+• ↑ Pressure → shifts to fewer gas molecules
+
+**Rate Laws:** Rate = k[A]ᵐ[B]ⁿ
+Order determined experimentally, not from balanced equation.`;
       } else {
-        return `Excellent chemistry question! Here's my detailed explanation:\n\n**Problem Analysis:**\n• Identify the chemical concepts involved\n• Determine what information is given\n• Clarify what you need to find\n\n**Solution Steps:**\n1. Apply relevant chemical principles\n2. Use appropriate formulas or concepts\n3. Perform calculations systematically\n4. Interpret results in chemical context\n\n**Key Point:** Chemistry often involves understanding molecular behavior and quantitative relationships between reactants and products.`;
+        return `**Chemistry Problem Strategy:**
+
+1. **Identify:** What type of chemical process?
+2. **Balance:** Write correct chemical equations
+3. **Calculate:** Use appropriate formulas
+4. **Units:** Keep track of units throughout
+5. **Context:** Interpret results chemically
+
+**Remember:** Chemistry involves both qualitative understanding and quantitative calculations.`;
       }
     }
     
-    // Mathematics responses
-    if (subject === 'Mathematics') {
-      if (questionLower.includes('integral') || questionLower.includes('calculus')) {
-        return `Great calculus question! Here's the systematic approach:\n\n**Integration Techniques:**\n• Power rule: ∫xⁿ dx = xⁿ⁺¹/(n+1) + C\n• Substitution method for complex functions\n• Integration by parts: ∫u dv = uv - ∫v du\n\n**Problem-Solving Strategy:**\n1. Identify the type of integral\n2. Choose appropriate integration technique\n3. Apply the method step by step\n4. Don't forget the constant of integration\n\n**Practice Tip:** Master basic integrals first, then move to more complex techniques.`;
-      } else if (questionLower.includes('derivative') || questionLower.includes('differentiation')) {
-        return `Excellent differentiation question! Let me explain:\n\n**Differentiation Rules:**\n• Power rule: d/dx(xⁿ) = nxⁿ⁻¹\n• Product rule: d/dx(uv) = u'v + uv'\n• Chain rule: d/dx(f(g(x))) = f'(g(x)) · g'(x)\n\n**Solution Steps:**\n1. Identify the function type\n2. Apply appropriate differentiation rule\n3. Simplify the result\n4. Check your answer by differentiating again if needed\n\n**Remember:** Practice is key to mastering differentiation techniques.`;
+    // For Mathematics questions
+    else if (subject === 'Mathematics') {
+      if (questionLower.includes('derivative') || questionLower.includes('differentiation')) {
+        return `**Differentiation Rules:**
+
+**Basic Rules:**
+• d/dx(xⁿ) = nxⁿ⁻¹ (Power rule)
+• d/dx(eˣ) = eˣ
+• d/dx(ln x) = 1/x
+• d/dx(sin x) = cos x
+• d/dx(cos x) = -sin x
+
+**Advanced Rules:**
+• Product rule: (uv)' = u'v + uv'
+• Quotient rule: (u/v)' = (u'v - uv')/v²
+• Chain rule: f(g(x))' = f'(g(x)) · g'(x)`;
+      } else if (questionLower.includes('integral') || questionLower.includes('integration')) {
+        return `**Integration Techniques:**
+
+**Basic Integrals:**
+• ∫xⁿ dx = xⁿ⁺¹/(n+1) + C
+• ∫eˣ dx = eˣ + C
+• ∫1/x dx = ln|x| + C
+• ∫sin x dx = -cos x + C
+• ∫cos x dx = sin x + C
+
+**Methods:**
+• Substitution: u = g(x), du = g'(x)dx
+• Integration by parts: ∫u dv = uv - ∫v du
+• Partial fractions for rational functions`;
+      } else if (questionLower.includes('limit') || questionLower.includes('continuity')) {
+        return `**Limits and Continuity:**
+
+**Limit Laws:**
+• lim(f ± g) = lim f ± lim g
+• lim(fg) = (lim f)(lim g)
+• lim(f/g) = (lim f)/(lim g), if lim g ≠ 0
+
+**Indeterminate Forms:** Use L'Hôpital's rule for 0/0 or ∞/∞
+**Continuity:** f is continuous at a if lim[x→a] f(x) = f(a)`;
       } else {
-        return `Great mathematics question! Here's my approach:\n\n**Problem-Solving Framework:**\n1. Understand what's given and what's required\n2. Identify relevant mathematical concepts\n3. Choose the appropriate method or formula\n4. Execute the solution step by step\n5. Verify your answer\n\n**Mathematical Thinking:**\n• Look for patterns and relationships\n• Break complex problems into simpler parts\n• Use logical reasoning throughout\n\n**Study Tip:** Practice similar problems to build your problem-solving intuition.`;
+        return `**Mathematical Problem Solving:**
+
+1. **Understand:** What is being asked?
+2. **Plan:** What concepts/formulas apply?
+3. **Execute:** Work systematically
+4. **Check:** Does the answer make sense?
+
+**Key Skills:** Pattern recognition, logical reasoning, and systematic approach to complex problems.`;
       }
     }
     
-    // Biology responses
-    if (subject === 'Biology') {
-      if (questionLower.includes('cell') || questionLower.includes('membrane')) {
-        return `Excellent biology question about cells! Here's the explanation:\n\n**Cell Structure & Function:**\n• Cell membrane: Controls what enters/exits the cell\n• Nucleus: Contains genetic material (DNA)\n• Mitochondria: Powerhouses of the cell\n• Ribosomes: Protein synthesis sites\n\n**Key Processes:**\n• Transport across membrane (diffusion, osmosis, active transport)\n• Cellular respiration for energy production\n• Protein synthesis from DNA to RNA to proteins\n\n**Study Strategy:** Connect structure to function - understand how each organelle's structure enables its specific role.`;
-      } else if (questionLower.includes('gene') || questionLower.includes('dna') || questionLower.includes('genetics')) {
-        return `Great genetics question! Let me break it down:\n\n**DNA & Genetics Fundamentals:**\n• DNA → RNA → Protein (Central Dogma)\n• Genes code for specific traits\n• Alleles are different versions of genes\n• Inheritance patterns: dominant/recessive, codominance\n\n**Problem-Solving Approach:**\n1. Identify the inheritance pattern\n2. Set up Punnett squares if needed\n3. Calculate probabilities\n4. Interpret results in biological context\n\n**Remember:** Genetics problems often involve probability and careful tracking of alleles through generations.`;
+    // For Biology questions
+    else if (subject === 'Biology') {
+      if (questionLower.includes('cell') || questionLower.includes('organelle')) {
+        return `**Cell Structure and Function:**
+
+**Nucleus:** Controls cell activities, contains DNA
+**Mitochondria:** ATP production (cellular respiration)
+**Ribosomes:** Protein synthesis
+**ER:** Rough (protein processing), Smooth (lipid synthesis)
+**Golgi:** Modifies and packages proteins
+**Cell membrane:** Selective permeability
+
+**Transport:** Diffusion, osmosis, active transport, endocytosis, exocytosis`;
+      } else if (questionLower.includes('dna') || questionLower.includes('gene') || questionLower.includes('protein')) {
+        return `**Central Dogma: DNA → RNA → Protein**
+
+**DNA Replication:** Semiconservative, DNA polymerase
+**Transcription:** DNA → mRNA (RNA polymerase)
+**Translation:** mRNA → Protein (ribosomes, tRNA)
+
+**Genetic Code:**
+• Triplet codons (3 bases = 1 amino acid)
+• Start codon: AUG, Stop codons: UAA, UAG, UGA
+• Degenerate: Multiple codons for same amino acid`;
+      } else if (questionLower.includes('evolution') || questionLower.includes('natural selection')) {
+        return `**Evolution by Natural Selection:**
+
+**Darwin's Principles:**
+1. Variation exists in populations
+2. Some variations are heritable
+3. More offspring than can survive
+4. Differential reproductive success
+
+**Evidence:** Fossil record, comparative anatomy, molecular biology, biogeography
+
+**Mechanisms:** Mutation, gene flow, genetic drift, natural selection`;
       } else {
-        return `Fantastic biology question! Here's my detailed explanation:\n\n**Biological Concept Analysis:**\n• Understand the biological system involved\n• Identify key processes and relationships\n• Consider the physiological significance\n\n**Systematic Approach:**\n1. Break down complex biological processes\n2. Connect molecular events to organism-level effects\n3. Apply biological principles and laws\n4. Consider evolutionary and ecological context\n\n**Study Tip:** Biology is about understanding living systems - focus on how different levels (molecular, cellular, organ, organism) interact.`;
+        return `**Biology Study Approach:**
+
+1. **Structure ↔ Function:** How does form relate to function?
+2. **Levels:** Molecule → Cell → Tissue → Organ → System → Organism
+3. **Processes:** Understand the steps and their regulation
+4. **Evolution:** How did this trait/process evolve?
+
+**Key Themes:** Energy flow, information storage/transfer, homeostasis, evolution`;
       }
     }
     
-    // Default response for other subjects
-    return `Thank you for your ${subject} question! Here's a comprehensive explanation:\n\n**Problem Analysis:**\n• Let me break down your specific question\n• I'll identify the key concepts involved\n• Then provide a step-by-step solution approach\n\n**Solution Strategy:**\n1. Understand the fundamental principles\n2. Apply relevant formulas or methods\n3. Work through the problem systematically\n4. Verify the solution makes sense\n\n**Learning Tip:** Focus on understanding the underlying concepts rather than memorizing procedures. This will help you tackle similar problems confidently.`;
+    // Default response for any subject
+    else {
+      return `**Subject: ${subject}**
+
+**Your Question Analysis:**
+I understand you're asking about a ${subject} concept. Let me provide a focused explanation:
+
+**Key Points:**
+• Identify the core concepts in your question
+• Break down complex problems into manageable steps
+• Apply fundamental principles systematically
+• Practice with similar problems to build understanding
+
+**Study Strategy:**
+1. Master fundamental concepts first
+2. Practice regularly with varied problems
+3. Connect new learning to existing knowledge
+4. Seek clarification when concepts are unclear
+
+**Remember:** Understanding the 'why' behind concepts is more valuable than memorizing procedures.`;
+    }
   };
 
   const getSubjects = () => {
