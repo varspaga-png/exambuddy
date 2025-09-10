@@ -7,9 +7,11 @@ import { useUserStats } from '@/hooks/useUserStats';
 import { generateDailyQuestions } from '@/data/examQuestions';
 import { PerformanceData } from '@/types';
 import { AlertTriangle, Trophy, Target } from 'lucide-react';
+import { useToast } from '@/hooks/use-toast';
 
 export function Quiz() {
   const { stats, canTakeQuiz, updateQuizCount, addPerformance } = useUserStats();
+  const { toast } = useToast();
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [answers, setAnswers] = useState<number[]>([]);
   const [showResults, setShowResults] = useState(false);
@@ -74,6 +76,7 @@ export function Quiz() {
     });
 
     const accuracy = Math.round((correct / quizQuestions.length) * 100);
+    const score = Math.round((correct / quizQuestions.length) * 100);
 
     const performanceData: PerformanceData = {
       type: 'quiz',
@@ -89,10 +92,17 @@ export function Quiz() {
     updateQuizCount();
     setShowResults(true);
     setQuizStarted(false);
+
+    // Show completion toast with score
+    toast({
+      title: "Quiz Completed!",
+      description: `You scored ${score}% (${correct}/${quizQuestions.length} correct)`,
+    });
   };
 
   const correctAnswers = answers.filter((answer, index) => answer === quizQuestions[index]?.correct).length;
   const accuracy = answers.length > 0 ? Math.round((correctAnswers / quizQuestions.length) * 100) : 0;
+  const finalScore = Math.round((correctAnswers / quizQuestions.length) * 100);
 
   if (!canTakeQuiz()) {
     return (
@@ -104,7 +114,7 @@ export function Quiz() {
         <Alert className="mb-6 border-warning/20 bg-warning/5">
           <AlertTriangle className="h-4 w-4 text-warning" />
           <AlertDescription className="text-warning-foreground">
-            <strong>Limit Reached!</strong> You've reached your daily quiz limit. Upgrade to Pro for unlimited access!
+            <strong>Limit Reached!</strong> You've reached your daily quiz limit. Come back tomorrow for more practice!
           </AlertDescription>
         </Alert>
       </div>
@@ -127,8 +137,14 @@ export function Quiz() {
           </CardHeader>
           <CardContent>
             <div className="text-center mb-6">
-              <div className="text-4xl font-bold text-primary mb-2">
-                {correctAnswers}/{quizQuestions.length}
+              <div className="text-6xl font-bold text-primary mb-4">
+                {finalScore}%
+              </div>
+              <div className="text-2xl font-semibold text-primary mb-2">
+                Your Score
+              </div>
+              <div className="text-lg text-muted-foreground mb-4">
+                {correctAnswers}/{quizQuestions.length} questions correct
               </div>
               <div className="text-lg text-muted-foreground">
                 Accuracy: {accuracy}%
