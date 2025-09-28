@@ -32,15 +32,8 @@ export function DoubtClarification() {
 
     setIsSubmitting(true);
     try {
-      const response = await fetch('https://api.example.com/ask-doubt', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ question: question.trim(), subject, examType: stats.selectedExam })
-      });
-
-      if (!response.ok) throw new Error('Failed to get a response from the AI tutor.');
-
-      const data = await response.json();
+      // Simulate API call
+      await new Promise(resolve => setTimeout(resolve, 1500));
 
       const newDoubt: DoubtQuery = {
         id: Date.now().toString(),
@@ -49,7 +42,7 @@ export function DoubtClarification() {
         timestamp: Date.now(),
         status: 'answered',
         examType: stats.selectedExam!,
-        response: data.answer
+        response: `This is a simulated AI response to your question about ${subject}: "${question.trim()}". In a real scenario, an AI tutor would provide a detailed explanation here.`
       };
 
       addDoubt(newDoubt);
@@ -57,7 +50,7 @@ export function DoubtClarification() {
       setSubject('');
       toast({ title: "Doubt clarified!", description: "Your AI tutor has provided an explanation." });
     } catch (error) {
-      toast({ title: "An error occurred", description: error.message, variant: "destructive" });
+      toast({ title: "An error occurred", description: "Something went wrong.", variant: "destructive" });
     } finally {
       setIsSubmitting(false);
     }
