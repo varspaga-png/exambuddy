@@ -2,125 +2,56 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ExamBuddy Design System - Educational Learning Platform 
-All colors MUST be HSL. Beautiful gradients and vibrant learning-focused palette.
-*/
+/* New Theme: "Vibrant Dash" */
 
 @layer base {
   :root {
-    --background: 220 20% 97%;
-    --foreground: 215 25% 15%;
-
+    --background: 220 20% 98%;
+    --foreground: 215 25% 10%;
     --card: 0 0% 100%;
-    --card-foreground: 215 25% 15%;
-
+    --card-foreground: 215 25% 10%;
     --popover: 0 0% 100%;
-    --popover-foreground: 215 25% 15%;
-
-    --primary: 213 94% 68%;
+    --popover-foreground: 215 25% 10%;
+    --primary: 250 85% 60%;
     --primary-foreground: 0 0% 100%;
-    --primary-glow: 213 100% 85%;
-
-    --secondary: 155 60% 50%;
-    --secondary-foreground: 0 0% 100%;
-    --secondary-glow: 155 65% 75%;
-
-    --accent: 271 81% 56%;
+    --secondary: 40 90% 60%;
+    --secondary-foreground: 0 0% 0%;
+    --accent: 330 80% 60%;
     --accent-foreground: 0 0% 100%;
-    --accent-glow: 271 85% 80%;
-
-    --warning: 38 92% 50%;
-    --warning-foreground: 0 0% 100%;
-    --warning-glow: 38 100% 75%;
-
-    --muted: 220 13% 91%;
-    --muted-foreground: 215 15% 45%;
-
-    --destructive: 0 72% 50%;
+    --warning: 50 100% 50%;
+    --warning-foreground: 0 0% 0%;
+    --muted: 220 15% 94%;
+    --muted-foreground: 215 15% 40%;
+    --destructive: 0 80% 55%;
     --destructive-foreground: 0 0% 100%;
-
-    --border: 220 13% 86%;
-    --input: 220 13% 91%;
-    --ring: 213 94% 68%;
-
-    /* Educational gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(213 94% 68%), hsl(213 100% 85%));
-    --gradient-secondary: linear-gradient(135deg, hsl(155 60% 50%), hsl(155 65% 75%));
-    --gradient-accent: linear-gradient(135deg, hsl(271 81% 56%), hsl(271 85% 80%));
-    --gradient-hero: linear-gradient(135deg, hsl(213 94% 68%), hsl(271 81% 56%));
-    --gradient-stats: linear-gradient(45deg, hsl(213 94% 68% / 0.1), hsl(155 60% 50% / 0.1));
-    
-    /* Advanced shadows */
-    --shadow-primary: 0 10px 30px -10px hsl(213 94% 68% / 0.3);
-    --shadow-secondary: 0 8px 25px -8px hsl(155 60% 50% / 0.25);
-    --shadow-accent: 0 8px 25px -8px hsl(271 81% 56% / 0.25);
-    --shadow-card: 0 4px 15px -4px hsl(215 25% 15% / 0.1);
-    
-    /* Smooth transitions */
-    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-
-    --radius: 0.5rem;
-
-    --sidebar-background: 0 0% 98%;
-
-    --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --border: 220 15% 90%;
+    --input: 220 15% 90%;
+    --ring: 250 85% 60%;
+    --radius: 0.75rem;
   }
 
   .dark {
-    --background: 217 32% 17%;
-    --foreground: 213 31% 91%;
-
-    --card: 222 84% 5%;
-    --card-foreground: 213 31% 91%;
-
-    --popover: 222 84% 5%;
-    --popover-foreground: 213 31% 91%;
-
-    --primary: 213 94% 68%;
-    --primary-foreground: 222 84% 5%;
-    --primary-glow: 213 100% 85%;
-
-    --secondary: 155 60% 45%;
-    --secondary-foreground: 0 0% 100%;
-    --secondary-glow: 155 65% 70%;
-
-    --accent: 271 81% 56%;
-    --accent-foreground: 0 0% 100%;
-    --accent-glow: 271 85% 80%;
-
-    --warning: 38 92% 50%;
-    --warning-foreground: 0 0% 100%;
-    --warning-glow: 38 100% 75%;
-
-    --muted: 217 32% 17%;
-    --muted-foreground: 215 20% 65%;
-
-    --destructive: 0 63% 31%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217 32% 17%;
-    --input: 217 32% 17%;
-    --ring: 213 94% 68%;
-
-    /* Dark mode gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(213 94% 68%), hsl(213 100% 85%));
-    --gradient-secondary: linear-gradient(135deg, hsl(155 60% 45%), hsl(155 65% 70%));
-    --gradient-accent: linear-gradient(135deg, hsl(271 81% 56%), hsl(271 85% 80%));
-    --gradient-hero: linear-gradient(135deg, hsl(213 94% 68%), hsl(271 81% 56%));
-    --gradient-stats: linear-gradient(45deg, hsl(217 32% 17%), hsl(222 84% 5%));
+    --background: 225 15% 12%;
+    --foreground: 215 25% 90%;
+    --card: 220 15% 15%;
+    --card-foreground: 215 25% 90%;
+    --popover: 220 15% 15%;
+    --popover-foreground: 215 25% 90%;
+    --primary: 250 85% 65%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 40 90% 65%;
+    --secondary-foreground: 0 0% 0%;
+    --accent: 330 80% 65%;
+    --accent-foreground: 0 0% 0%;
+    --warning: 50 100% 55%;
+    --warning-foreground: 0 0% 0%;
+    --muted: 220 15% 20%;
+    --muted-foreground: 215 15% 60%;
+    --destructive: 0 80% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 15% 25%;
+    --input: 220 15% 25%;
+    --ring: 250 85% 65%;
   }
 }
 
@@ -131,5 +62,6 @@ All colors MUST be HSL. Beautiful gradients and vibrant learning-focused palette
 
   body {
     @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
   }
 }

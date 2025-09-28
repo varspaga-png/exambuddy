@@ -5,244 +5,102 @@ import { ProgressCard } from './ProgressCard';
 import { ExamSelector } from './ExamSelector';
 import { useUserStats } from '@/hooks/useUserStats';
 import { getExamById } from '@/data/exams';
-import { PerformanceData } from '@/types';
-import { Target, Clock, FileText } from 'lucide-react';
+import { Target, Clock, FileText, TrendingUp, TrendingDown, Minus, AlertTriangle } from 'lucide-react';
 
 export function Dashboard() {
-  const { stats, getCurrentLimits, predictExamScore } = useUserStats();
+  const { stats, getCurrentLimits, getPerformanceAnalytics } = useUserStats();
   const limits = getCurrentLimits();
   const selectedExam = stats.selectedExam ? getExamById(stats.selectedExam) : null;
+  const analytics = getPerformanceAnalytics();
 
-  const calculatePerformanceMetrics = () => {
-    const performance = stats.performance || [];
-    
-    if (performance.length === 0) {
-      return {
-        predictedScore: '--',
-        overallAccuracy: '--',
-        totalQuestions: 0,
-        improvementTrend: '--',
-        weakAreas: 'None identified',
-        confidenceLevel: 0
-      };
-    }
-
-    let totalCorrect = 0;
-    let totalQuestions = 0;
-    let recentPerformance: number[] = [];
-    let subjectAccuracy: Record<string, { correct: number; total: number }> = {};
-
-    stats.performance?.forEach((performance: PerformanceData) => {
-      totalCorrect += performance.score;
-      totalQuestions += performance.total;
-      recentPerformance.push(performance.accuracy);
-
-      if (performance.subjectPerformance) {
-        Object.keys(performance.subjectPerformance).forEach(subject => {
-          if (!subjectAccuracy[subject]) {
-            subjectAccuracy[subject] = { correct: 0, total: 0 };
-          }
-          subjectAccuracy[subject].correct += performance.subjectPerformance[subject].correct;
-          subjectAccuracy[subject].total += performance.subjectPerformance[subject].total;
-        });
-      }
-    });
-
-    const overallAccuracy = Math.round((totalCorrect / totalQuestions) * 100);
-
-    // Calculate improvement trend
-    let trend = 'Stable';
-    if (recentPerformance.length >= 3) {
-      const recent = recentPerformance.slice(-3);
-      const older = recentPerformance.slice(-6, -3);
-      if (older.length > 0) {
-        const recentAvg = recent.reduce((a, b) => a + b, 0) / recent.length;
-        const olderAvg = older.reduce((a, b) => a + b, 0) / older.length;
-        if (recentAvg > olderAvg + 5) trend = '↗ Improving';
-        else if (recentAvg < olderAvg - 5) trend = '↘ Declining';
-      }
-    }
-
-    // Identify weak areas
-    let weakAreas: string[] = [];
-    Object.keys(subjectAccuracy).forEach(subject => {
-      const accuracy = (subjectAccuracy[subject].correct / subjectAccuracy[subject].total) * 100;
-      if (accuracy < 60) {
-        weakAreas.push(subject);
-      }
-    });
-
-    // Predict score
-    let baseScore = overallAccuracy;
-    if (recentPerformance.length >= 3) {
-      const recentAvg = recentPerformance.slice(-3).reduce((a, b) => a + b, 0) / 3;
-      baseScore = (baseScore * 0.6) + (recentAvg * 0.4);
-    }
-    if (trend.includes('Improving')) baseScore += 5;
-    else if (trend.includes('Declining')) baseScore -= 3;
-    baseScore += 10; // Difficulty bonus
-
-    const predictedScore = Math.min(100, Math.max(0, Math.round(baseScore)));
-
-    // Calculate confidence
-    let confidence = Math.min(stats.performance.length * 10, 70);
-    if (overallAccuracy >= 80) confidence += 20;
-    else if (overallAccuracy >= 60) confidence += 10;
-    else if (overallAccuracy < 40) confidence -= 10;
-    const confidenceLevel = Math.min(100, Math.max(0, confidence));
-
-    return {
-      predictedScore: predictedScore.toString(),
-      overallAccuracy: overallAccuracy.toString(),
-      totalQuestions,
-      improvementTrend: trend,
-      weakAreas: weakAreas.length > 0 ? weakAreas.join(', ') : 'None identified',
-      confidenceLevel
-    };
-  };
-
-  const metrics = calculatePerformanceMetrics();
+  const trendInfo = {
+    improving: { icon: <TrendingUp className="text-green-500" />, label: "Improving" },
+    declining: { icon: <TrendingDown className="text-red-500" />, label: "Declining" },
+    stable: { icon: <Minus className="text-gray-500" />, label: "Stable" },
+  }[analytics.improvementTrend];
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-8 animate-fade-in">
-      <div className="flex justify-between items-center mb-8">
-        <h2 className="text-3xl font-bold bg-gradient-hero bg-clip-text text-transparent">
-          Dashboard
-        </h2>
-        {selectedExam && (
-          <div className="text-right">
-            <h3 className="text-xl font-semibold text-primary">{selectedExam.name}</h3>
-            <div className="flex items-center gap-4 text-sm text-muted-foreground mt-1">
-              <div className="flex items-center">
-                <Clock className="h-4 w-4 mr-1" />
-                {selectedExam.duration} min
-              </div>
-              <div className="flex items-center">
-                <FileText className="h-4 w-4 mr-1" />
-                {selectedExam.totalQuestions} questions
-              </div>
-              <div className="flex items-center">
-                <Target className="h-4 w-4 mr-1" />
-                {selectedExam.passingScore}% passing
-              </div>
-            </div>
-          </div>
-        )}
-      </div>
-      
-      {/* Usage Statistics */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-        <ProgressCard
-          title="Daily Quiz"
-          count={stats.dailyQuizCount}
-          limit={limits.dailyQuiz}
-          color="primary"
-        />
-        <ProgressCard
-          title="Weekly Quiz"
-          count={stats.weeklyQuizCount}
-          limit={limits.weeklyQuiz}
-          color="secondary"
-        />
-        <ProgressCard
-          title="Daily Mock"
-          count={stats.dailyMockCount}
-          limit={limits.dailyMock}
-          color="accent"
-        />
-        <ProgressCard
-          title="Weekly Mock"
-          count={stats.weeklyMockCount}
-          limit={limits.weeklyMock}
-          color="warning"
-        />
-      </div>
-
-      {/* Exam Selector */}
-      <div className="mb-8">
-        <ExamSelector />
-      </div>
-
-      {/* Doubt Clarification Card */}
-      <div className="mb-8">
-        <Card className="shadow-card hover:shadow-lg transition-all duration-300">
-          <CardHeader>
-            <CardTitle className="text-xl font-semibold">Doubt Clarification</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="flex justify-between items-center">
-              <div>
-                <div className="text-2xl font-bold text-accent mb-1">
-                  {stats.dailyDoubtCount}/{limits.dailyDoubts}
+        <div className="flex justify-between items-start mb-8">
+            <h2 className="text-3xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+                Performance Dashboard
+            </h2>
+            {selectedExam && (
+                <div className="text-right p-3 rounded-lg bg-card border">
+                    <h3 className="text-xl font-semibold text-primary">{selectedExam.name}</h3>
+                    <div className="flex items-center gap-4 text-sm text-muted-foreground mt-2">
+                        <span className="flex items-center"><Clock size={16} className="mr-1.5" />{selectedExam.duration} min</span>
+                        <span className="flex items-center"><FileText size={16} className="mr-1.5" />{selectedExam.totalQuestions} Qs</span>
+                        <span className="flex items-center"><Target size={16} className="mr-1.5" />{selectedExam.passingScore}% to pass</span>
+                    </div>
                 </div>
-                <p className="text-sm text-muted-foreground">Today's doubts used</p>
-              </div>
-              <div className="text-right">
-                <Badge variant="secondary">
-                  Free Plan
-                </Badge>
-                <p className="text-xs text-muted-foreground mt-1">
-                  {stats.doubts?.length || 0} total doubts asked
-                </p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
+            )}
+        </div>
 
-      {/* Performance Analytics */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <Card className="shadow-card hover:shadow-lg transition-all duration-300">
-          <CardHeader>
-            <CardTitle className="text-xl font-semibold">Performance Prediction</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-center">
-              <div className="text-4xl font-bold text-primary mb-2">
-                {predictExamScore()}%
-              </div>
-              <p className="text-muted-foreground mb-4">
-                Predicted {selectedExam?.name || 'Exam'} Score
-              </p>
-              <div className="mt-4">
-                <div className="text-sm text-muted-foreground mb-1">Confidence Level</div>
-                <Progress value={metrics.confidenceLevel} className="h-2" />
-              </div>
-            </div>
-          </CardContent>
-        </Card>
+        <div className="mb-8">
+            <ExamSelector />
+        </div>
 
-        <Card className="shadow-card hover:shadow-lg transition-all duration-300">
-          <CardHeader>
-            <CardTitle className="text-xl font-semibold">Recent Performance</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-3">
-              <div className="flex justify-between">
-                <span>Overall Accuracy:</span>
-                <span className="font-semibold">{metrics.overallAccuracy}%</span>
-              </div>
-              <div className="flex justify-between">
-                <span>Questions Attempted:</span>
-                <span className="font-semibold">{metrics.totalQuestions}</span>
-              </div>
-              <div className="flex justify-between">
-                <span>Improvement Trend:</span>
-                <span className="font-semibold">{metrics.improvementTrend}</span>
-              </div>
-              <div className="flex justify-between">
-                <span>Weak Areas:</span>
-                <span className="font-semibold text-destructive">{metrics.weakAreas}</span>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
-      
-      {/* By Varshith Footer */}
-      <div className="text-center mt-8 pt-4 border-t border-border">
-        <p className="text-sm text-muted-foreground">By Varshith</p>
-      </div>
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+            <Card className="lg:col-span-1 shadow-lg border-primary/20">
+                <CardHeader>
+                    <CardTitle className="text-xl">Predicted Score</CardTitle>
+                </CardHeader>
+                <CardContent className="text-center">
+                    <div className="text-6xl font-bold text-primary">{analytics.predictedScore}%</div>
+                    <p className="text-sm text-muted-foreground mt-2">Confidence: {analytics.confidenceLevel}%</p>
+                    <Progress value={analytics.confidenceLevel} className="h-2 mt-3" />
+                </CardContent>
+            </Card>
+
+            <Card className="lg:col-span-2 shadow-lg">
+                <CardHeader>
+                    <CardTitle className="text-xl">Performance Summary</CardTitle>
+                </CardHeader>
+                <CardContent className="grid grid-cols-2 md:grid-cols-3 gap-6">
+                    <div className="flex flex-col items-center p-4 bg-background rounded-lg">
+                        <span className="text-sm text-muted-foreground">Overall Accuracy</span>
+                        <span className="text-3xl font-semibold mt-1">{analytics.overallAccuracy}%</span>
+                    </div>
+                    <div className="flex flex-col items-center p-4 bg-background rounded-lg">
+                        <span className="text-sm text-muted-foreground">Total Questions</span>
+                        <span className="text-3xl font-semibold mt-1">{analytics.totalQuestions}</span>
+                    </div>
+                    <div className="flex flex-col items-center p-4 bg-background rounded-lg">
+                        <span className="text-sm text-muted-foreground">Trend</span>
+                        <div className="flex items-center mt-2">
+                            {trendInfo.icon}
+                            <span className="font-semibold ml-2">{trendInfo.label}</span>
+                        </div>
+                    </div>
+                </CardContent>
+            </Card>
+        </div>
+
+        {analytics.weakAreas.length > 0 && (
+            <Card className="mb-8 shadow-lg border-destructive/20">
+                <CardHeader className="flex-row items-center">
+                    <AlertTriangle className="text-destructive mr-3" />
+                    <CardTitle>Areas for Improvement</CardTitle>
+                </CardHeader>
+                <CardContent>
+                    <div className="flex flex-wrap gap-2">
+                        {analytics.weakAreas.map(area => <Badge key={area} variant="destructive">{area}</Badge>)}
+                    </div>
+                </CardContent>
+            </Card>
+        )}
+
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <ProgressCard title="Daily Quizzes" count={stats.dailyQuizCount} limit={limits.dailyQuiz} />
+            <ProgressCard title="Weekly Quizzes" count={stats.weeklyQuizCount} limit={limits.weeklyQuiz} />
+            <ProgressCard title="Daily Mocks" count={stats.dailyMockCount} limit={limits.dailyMock} />
+            <ProgressCard title="Weekly Mocks" count={stats.weeklyMockCount} limit={limits.weeklyMock} />
+        </div>
+
+        <div className="text-center mt-12 pt-6 border-t">
+             <p className="text-sm text-muted-foreground">Crafted by Varshith</p>
+        </div>
     </div>
   );
 }
