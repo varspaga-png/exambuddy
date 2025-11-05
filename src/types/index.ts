@@ -46,6 +46,16 @@ export interface PerformanceData {
   predictedScore?: number;
 }
 
+export interface PaymentRecord {
+  id: string;
+  amount: number;
+  timestamp: number;
+  transactionId?: string;
+  upiId?: string;
+  status: 'verified' | 'pending' | 'rejected';
+  screenshotUrl?: string;
+}
+
 export interface UserStats {
   dailyQuizCount: number;
   weeklyQuizCount: number;
@@ -58,6 +68,8 @@ export interface UserStats {
   doubts: DoubtQuery[];
   lastQuestionRefresh: string;
   lastMockRefresh: string;
+  payments?: PaymentRecord[];
+  proExpiryDate?: number;
 }
 
 export interface PlanLimits {

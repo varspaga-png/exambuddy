@@ -1,5 +1,5 @@
 import { useLocalStorage } from './useLocalStorage';
-import { UserStats, PerformanceData, PlanLimits, ExamType, DoubtQuery } from '@/types';
+import { UserStats, PerformanceData, PlanLimits, ExamType, DoubtQuery, PaymentRecord } from '@/types';
 
 const initialStats: UserStats = {
     dailyQuizCount: 0,
@@ -12,16 +12,25 @@ const initialStats: UserStats = {
     performance: [],
     doubts: [],
     lastQuestionRefresh: '',
-    lastMockRefresh: ''
+    lastMockRefresh: '',
+    payments: [],
+    proExpiryDate: undefined
 };
 
-const planLimits: Record<'free', PlanLimits> = {
+const planLimits: Record<'free' | 'pro', PlanLimits> = {
     free: {
         dailyQuiz: 1,
         weeklyQuiz: 7,
         dailyMock: 1,
         weeklyMock: 7,
         dailyDoubts: 2
+    },
+    pro: {
+        dailyQuiz: 999999,
+        weeklyQuiz: 999999,
+        dailyMock: 999999,
+        weeklyMock: 999999,
+        dailyDoubts: 999999
     }
 };
 
@@ -86,9 +95,9 @@ export function useUserStats() {
     };
 
     const getCurrentLimits = (): PlanLimits => planLimits[stats.currentPlan];
-    const canTakeQuiz = (): boolean => stats.dailyQuizCount < getCurrentLimits().dailyQuiz;
-    const canTakeMock = (): boolean => stats.dailyMockCount < getCurrentLimits().dailyMock;
-    const canAskDoubt = (): boolean => stats.dailyDoubtCount < getCurrentLimits().dailyDoubts;
+    const canTakeQuiz = (): boolean => stats.currentPlan === 'pro' || stats.dailyQuizCount < getCurrentLimits().dailyQuiz;
+    const canTakeMock = (): boolean => stats.currentPlan === 'pro' || stats.dailyMockCount < getCurrentLimits().dailyMock;
+    const canAskDoubt = (): boolean => stats.currentPlan === 'pro' || stats.dailyDoubtCount < getCurrentLimits().dailyDoubts;
     const selectExam = (examType: ExamType) => setStats(prev => ({ ...prev, selectedExam: examType }));
 
     const addDoubt = (doubt: DoubtQuery) => {
@@ -97,6 +106,31 @@ export function useUserStats() {
             doubts: [doubt, ...prev.doubts.slice(0, 49)],
             dailyDoubtCount: prev.dailyDoubtCount + 1
         }));
+    };
+
+    const addPayment = (payment: PaymentRecord) => {
+        setStats(prev => ({
+            ...prev,
+            payments: [...(prev.payments || []), payment]
+        }));
+    };
+
+    const upgradeToPro = (expiryDate?: number) => {
+        setStats(prev => ({
+            ...prev,
+            currentPlan: 'pro',
+            proExpiryDate: expiryDate
+        }));
+    };
+
+    const checkProExpiry = () => {
+        if (stats.currentPlan === 'pro' && stats.proExpiryDate && stats.proExpiryDate < Date.now()) {
+            setStats(prev => ({
+                ...prev,
+                currentPlan: 'free',
+                proExpiryDate: undefined
+            }));
+        }
     };
 
     const getPerformanceAnalytics = () => {
@@ -181,6 +215,11 @@ export function useUserStats() {
         canAskDoubt,
         selectExam,
         addDoubt,
-        getPerformanceAnalytics
+        getPerformanceAnalytics,
+        addPayment,
+        upgradeToPro,
+        checkProExpiry,
+        refreshQuestions: () => setStats(prev => ({ ...prev, lastQuestionRefresh: new Date().toDateString() })),
+        refreshMockQuestions: () => setStats(prev => ({ ...prev, lastMockRefresh: Math.ceil((new Date().getTime() - new Date(new Date().getFullYear(), 0, 1).getTime()) / (7 * 24 * 60 * 60 * 1000)).toString() }))
     };
 }

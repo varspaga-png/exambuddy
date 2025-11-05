@@ -52,12 +52,11 @@ export function Navigation({ currentSection, onSectionChange }: NavigationProps)
               variant="nav"
               onClick={() => onSectionChange('payment')}
               className={currentSection === 'payment' ? 'text-primary' : ''}
-              disabled
             >
-              Upgrade (Coming Soon)
+              {stats.currentPlan === 'pro' ? 'Pro Plan' : 'Upgrade'}
             </Button>
-            <Badge variant="secondary">
-              Free Plan
+            <Badge variant={stats.currentPlan === 'pro' ? 'default' : 'secondary'}>
+              {stats.currentPlan === 'pro' ? 'Pro Plan' : 'Free Plan'}
             </Badge>
           </div>
         </div>
